@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="站内全文搜索（Pagefind WebAssembly）— 2027节点推荐"
+  description="通过 Pagefind 离线全文索引快速检索 2027节点推荐站内 20 家核心品牌档案、78 档套餐明细、优惠码与节点专题。"
+  canonicalPath="/chaxun/"
+  robots="noindex, follow"
+  pagefindIgnore={true}
+  loadPagefindAssets={true}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '站内全文检索', href: '/chaxun/' },
+  ]}
+>
+  <section class="jd27-wrap jd27-section">
+    <span class="jd27-badge jd27-badge-teal">Pagefind WebAssembly 全文搜索</span>
+    <h1 class="jd27-h1">站内全文检索：一键查找品牌、优惠码、专线与节点专题</h1>
+    <p style="color: var(--jd27-ink-2);">
+      直接输入品牌名（如“环球梯”“闪电鼠”“极连云”）、优惠码（如“HQ66”“sds88”）、专线协议（如“IEPL”“Trojan”）或节点地区关键词，即刻获得静态索引摘要。
+    </p>
+
+    <div class="jd27-search-shell">
+      <div id="jd27-pagefind-mount"></div>
+    </div>
+
+    <div style="margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: 0.5rem;">
+      <a href="/jichang-bangdan/" class="jd27-btn jd27-btn-outline">浏览 20 家锁定总榜</a>
+      <a href="/huanqiuti-zhuanqu/" class="jd27-btn jd27-btn-primary">查看 #1 环球梯专刊</a>
+      <a href="/jiedian-wenzhang/" class="jd27-btn jd27-btn-outline">浏览 200 篇内容规划</a>
+    </div>
+  </section>
+</BaseLayout>

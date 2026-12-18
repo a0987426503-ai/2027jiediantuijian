@@ -1,0 +1,93 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+import { BRANDS, HOME_FAQS } from '../lib/ssot';
+import { PUBLISHED_ARTICLES } from '../lib/articles';
+
+const brandFaqTotal = BRANDS.reduce((acc, b) => acc + b.faqs.length, 0);
+const articleFaqTotal = PUBLISHED_ARTICLES.reduce((acc, a) => acc + a.faqs.length, 0);
+const totalFaqs = HOME_FAQS.length + brandFaqTotal + articleFaqTotal;
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  '@id': `${SITE.url}/wenda-ku/#faq`,
+  mainEntity: HOME_FAQS.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title={`全站问答百科中心（${totalFaqs} 条独立核验 FAQ）— 2027节点推荐`}
+  description={`汇总 2027节点推荐 首页 10 问、20 家核心品牌档案 200 条问答与全四辑 ${PUBLISHED_ARTICLES.length} 篇节点深度文章 ${articleFaqTotal} 条专向问答（累计 ${totalFaqs} 条），全面解答节点拓扑、套餐与排障疑问。`}
+  canonicalPath="/wenda-ku/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '问答百科中心', href: '/wenda-ku/' },
+  ]}
+  extraJsonLd={[faqJsonLd]}
+>
+  <section class="jd27-wrap jd27-section">
+    <span class="jd27-badge jd27-badge-teal">全站问答知识库 · 共 {totalFaqs} 条</span>
+    <h1 class="jd27-h1">全站问答百科中心：节点选型、品牌档案与专题问答</h1>
+
+    <div class="jd27-answer-box">
+      <p style="margin: 0 0 0.65rem;">
+        <strong>问答统计口径：</strong>全站现已累计落盘 <strong>{totalFaqs} 条</strong>独立高质量问答（每则答案均达 50 汉字以上），包含首页通用 <strong>{HOME_FAQS.length} 条</strong>、20 家品牌档案 <strong>{brandFaqTotal} 条</strong>及全四辑已刊载 {PUBLISHED_ARTICLES.length} 篇深度文章专向问答 <strong>{articleFaqTotal} 条</strong>。
+      </p>
+      <p style="margin: 0; font-size: 0.9rem; color: var(--jd27-ink-2);">
+        检索阅读指引：全站问答索引按“平台方法与排序基线 → 20 家实盘品牌规则 → {PUBLISHED_ARTICLES.length} 篇地域、专线、客户端及套餐排坑专章”三层组织。选购具体机场前，可先点击对应品牌档案核对周期重置与买断结转条件；遇到跨省波动、端口代理漏流或高倍率账单疑问时，可直接对照第三部分的专向问答切入完整技术正文与结构图，或前往全站检索台按关键词定位具体答案。
+      </p>
+    </div>
+
+    <h2 class="jd27-h2" style="margin-top: 1.5rem;">一、首页通用核心问答（10 条）</h2>
+    {HOME_FAQS.map((item, idx) => (
+      <article class="jd27-faq-item">
+        <h3 class="jd27-faq-q">Q{idx + 1}. {item.question}</h3>
+        <p class="jd27-faq-answer">{item.answer}</p>
+      </article>
+    ))}
+
+    <h2 class="jd27-h2" style="margin-top: 2rem;">二、20 家核心品牌专属问答直达目录（{brandFaqTotal} 条）</h2>
+    <div class="jd27-grid-2">
+      {BRANDS.map((b) => (
+        <article class="jd27-card">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong style="font-size: 1rem;">#{b.rank} {b.name}</strong>
+            <span class="jd27-badge jd27-badge-muted jd27-mono">{b.faqs.length} 条问答</span>
+          </div>
+          <ul style="margin: 0.65rem 0; padding-left: 1.15rem; font-size: 0.84rem; color: var(--jd27-ink-2);">
+            {b.faqs.slice(0, 3).map((f) => (
+              <li>{f.question}</li>
+            ))}
+          </ul>
+          <a href={`/jichang-minglu/${b.slug}/#brand-faq`} style="font-weight: 700; font-size: 0.85rem;">
+            展开 {b.name} 全部 10 条问答 →
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <h2 class="jd27-h2" style="margin-top: 2rem;">三、全四辑 {PUBLISHED_ARTICLES.length} 篇节点研究专向问答直达目录（{articleFaqTotal} 条）</h2>
+    <div class="jd27-grid-2">
+      {PUBLISHED_ARTICLES.map((art) => (
+        <article class="jd27-card">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;">
+            <strong style="font-size: 0.96rem;">#{String(art.id).padStart(3, '0')} {art.primaryKeyword}</strong>
+            <span class="jd27-badge jd27-badge-teal jd27-mono">{art.faqs.length} 条问答</span>
+          </div>
+          <ul style="margin: 0.65rem 0; padding-left: 1.15rem; font-size: 0.83rem; color: var(--jd27-ink-2);">
+            {art.faqs.slice(0, 2).map((f) => (
+              <li>{f.question}</li>
+            ))}
+          </ul>
+          <a href={`${art.targetUrl}#article-faq`} style="font-weight: 700; font-size: 0.85rem;">
+            直达《{art.primaryKeyword}》10 条问答 →
+          </a>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

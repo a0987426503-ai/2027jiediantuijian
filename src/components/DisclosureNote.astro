@@ -1,0 +1,12 @@
+---
+import { SITE } from '../data/site';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<p class="jd27-disclosure-note">
+  {compact ? SITE.disclosureText : `${SITE.disclosureText}；站内固定排名为商业推荐序位，与客观实测结论分开标注。`}
+</p>

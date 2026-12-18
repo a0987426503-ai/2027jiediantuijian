@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="商业推广关系与联盟佣金透明披露 — 2027节点推荐"
+  description="说明 2027节点推荐 的商业联盟披露准则、官网与带参推广链接区分方式及编辑评价独立性。"
+  canonicalPath="/tuiguang-shuoming/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '商业推广披露', href: '/tuiguang-shuoming/' },
+  ]}
+>
+  <section class="jd27-wrap jd27-section jd27-prose">
+    <span class="jd27-badge jd27-badge-copper">合规披露声明</span>
+    <h1 class="jd27-h1">商业推广关系、外链属性与编辑独立性说明</h1>
+
+    <div class="jd27-card" style="margin-bottom: 1.25rem;">
+      <h2 class="jd27-h2">一、联盟推广佣金机制说明</h2>
+      <p>
+        维持独立内容整理与工具研发需要持续的域名和编辑成本投入。站内前往各机场服务商注册界面的出站链接主要为推广联盟通道（{SITE.disclosureText}），不会抬高购买者的结账价目或减损官方原有权益。我们按照行业合规惯例在跳转连接挂载 <code class="jd27-mono">target="_blank" rel="nofollow sponsored noopener noreferrer"</code> 标记，并经统一出站网关公开显示目标域名及完整邀请后缀。
+      </p>
+    </div>
+
+    <div class="jd27-card" style="margin-bottom: 1.25rem;">
+      <h2 class="jd27-h2">二、独立官网字段与带参邀请入口的严格分栏</h2>
+      <p>
+        在整理二十家核心品牌原始卷宗时，只有当品牌方公开核实并提供单独的不带参主域网址（例如光速云 <code class="jd27-mono">https://gscloud.icu/</code>）时，档案卡才将该网址登记至独立官网栏目；对其余十九家仅交付带有防失联子域及邀请后缀的厂商，本站坚持不私自截取主域名进行猜测拼造，而是如实标注以官方带参入口为准，彻底防止混淆。
+      </p>
+    </div>
+
+    <div class="jd27-card">
+      <h2 class="jd27-h2">三、非官方客服声明与风险提示边界</h2>
+      <p>
+        本平台仅作为第三方信息汇编与决策参照工具，不从属亦不代理任何一家机场品牌运营团队。我们不向消费者承诺特定厂商的永久运营寿命、随时无条件退费机制或绝对速度指标；如读者与具体服务商在套餐开通、续费或节点连通方面发生售后争议，仍应直接通过该商家管理后台的官方支持渠道沟通处理。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

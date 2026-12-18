@@ -1,0 +1,236 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DisclosureNote from '../../components/DisclosureNote.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import { SITE } from '../../data/site';
+import { getPublishedArticlesByBrand } from '../../lib/articles';
+import {
+  BRANDS,
+  calcEffectiveGbPrice,
+  formatBillingType,
+  formatResetPolicy,
+  getRankBadgeText,
+  type BrandRecord,
+} from '../../lib/ssot';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+const brandArticles = getPublishedArticlesByBrand(brand.slug);
+const currentIndex = BRANDS.findIndex((b) => b.slug === brand.slug);
+const neighbors = BRANDS.filter((_, idx) => Math.abs(idx - currentIndex) <= 2 && idx !== currentIndex).slice(0, 3);
+const hasOnetime = brand.plans.some((p) => p.billingType === 'onetime');
+const hasAnnual = brand.plans.some((p) => p.billingType === 'annual' || p.billingType === 'custom');
+const hasTrojan = brand.protocols.includes('Trojan');
+const nodeGuidance = [
+  `${brand.name}（固定/锁存席位 #${brand.rank}）经由「${brand.lineType}」跨境通道交付 ${brand.protocols.join(' 与 ')} 节点，${
+    hasTrojan
+      ? '并行保留经典握手模式后，在校园内网、企业受限防火墙或早期无线路由体系里依然能保持连通弹性。'
+      : '装机时宜优先部署尚在定期发行安全补丁的现代客户端，杜绝继续沿用陈旧废弃的早期壳程序。'
+  }`,
+  `该厂牌在录配额横跨 ${brand.plans.length} 档阶梯，体验下限 ¥${brand.minPriceCny} 起跳：${
+    hasOnetime
+      ? '同时兼顾周期刷新月卡与跨月永不清空的买断池，方便用户搭建高低负载互补的主备接入体系。'
+      : hasAnnual
+        ? '涵盖了逐月弹性购买与整年摊薄档位，实操中务必先购买基础月卡跑满晚间黄金时段的本地宽带验证。'
+        : '全系列按月结算互不绑定长约，随时依据自身真实吞吐消耗向上扩容或向下降档切换。'
+  }`,
+  `编排 ${brand.name} 客户端节点表时，宜将港日亚太快速检索区与欧美大模型科研区分别拆立手工固定组（Select），规避自动切换造成的出口跳变。`,
+];
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  '@id': `${SITE.url}/jichang-minglu/${brand.slug}/#faq`,
+  mainEntity: brand.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={`${brand.name} 机场评测与节点档案（第 #${brand.rank} 名）：套餐价格、专线协议与优惠码 — 2027节点推荐`}
+  description={`${brand.name} 位列 2027节点推荐第 #${brand.rank} 名，支持 ${brand.protocols.join(' 与 ')}，采用 ${brand.lineType}，覆盖 ${brand.plans.length} 档参考方案及 10 条深度问答。`}
+  canonicalPath={`/jichang-minglu/${brand.slug}/`}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '20家机场库', href: '/jichang-minglu/' },
+    { name: `${brand.name} (#${brand.rank})`, href: `/jichang-minglu/${brand.slug}/` },
+  ]}
+  extraJsonLd={[faqJsonLd]}
+>
+  <article class="jd27-wrap jd27-section">
+    <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+      <span class="jd27-badge jd27-badge-copper jd27-mono">排名 #{brand.rank}</span>
+      <span class="jd27-badge jd27-badge-teal">{brand.lineType}</span>
+      <span class="jd27-badge jd27-badge-muted">{getRankBadgeText(brand.rankRule)}</span>
+    </div>
+
+    <h1 class="jd27-h1">{brand.name} · 核心厂牌参数台账与节点调优要点</h1>
+
+    <div class="jd27-answer-box">
+      <p style="margin: 0;">
+        <strong>核心档案摘要：</strong>{brand.nodeProfile} 当前在录配置共计 <strong>{brand.plans.length} 档</strong>，入门基准价 <strong>¥{brand.minPriceCny}</strong>（数据核定批次：二〇二六年末期归档）。
+      </p>
+    </div>
+
+    <div class="jd27-grid-2" style="margin-top: 1.25rem;">
+      <section class="jd27-card">
+        <h2 class="jd27-h2" style="font-size: 1.15rem;">基础规格与官方/推广渠道区分</h2>
+        <dl style="margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.55rem 1rem; font-size: 0.88rem;">
+          <dt style="font-weight: 700;">专线属性</dt>
+          <dd style="margin: 0;">{brand.lineType}</dd>
+
+          <dt style="font-weight: 700;">支持协议</dt>
+          <dd style="margin: 0;" class="jd27-mono">{brand.protocols.join(' + ')}</dd>
+
+          <dt style="font-weight: 700;">独立官网</dt>
+          <dd style="margin: 0;" class="jd27-url-break">
+            {brand.officialUrl ? (
+              <a href={brand.officialUrl} target="_blank" rel="noopener noreferrer" class="jd27-mono">
+                {brand.officialUrl}
+              </a>
+            ) : (
+              <span>以官方带参专用入口为主（不额外拼造无参主域）</span>
+            )}
+          </dd>
+
+          <dt style="font-weight: 700;">推广通道</dt>
+          <dd style="margin: 0;" class="jd27-mono jd27-url-break">{brand.affiliateUrl}</dd>
+
+          <dt style="font-weight: 700;">邀请标识</dt>
+          <dd style="margin: 0;" class="jd27-mono">{brand.inviteCode}</dd>
+
+          <dt style="font-weight: 700;">优惠码</dt>
+          <dd style="margin: 0;">
+            {brand.couponCode ? (
+              <button type="button" class="jd27-copy-btn" data-copy-text={brand.couponCode}>
+                复制 {brand.couponCode}
+              </button>
+            ) : (
+              <span>暂无公开优惠码（透明直购定价）</span>
+            )}
+          </dd>
+        </dl>
+      </section>
+
+      <section class="jd27-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h2 class="jd27-h2" style="font-size: 1.15rem;">合规注册通道与适用场景</h2>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.85rem;">
+            {brand.scenarios.map((s) => (
+              <span class="jd27-badge jd27-badge-teal">{s}</span>
+            ))}
+          </div>
+          <p style="margin: 0 0 0.85rem; font-size: 0.87rem; color: var(--jd27-ink-2);">
+            价目数字按 2026 年末期核定目录登载，折后实缴金额、并发设备席位与退费细则请以官网订单栏即时提示为准。
+          </p>
+        </div>
+        <div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.6rem;">
+            <a
+              href={brand.affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="jd27-btn jd27-btn-primary"
+            >
+              前往 {brand.name} 注册页
+            </a>
+            <a href={`/tiaozhuan/${brand.slug}/`} class="jd27-btn jd27-btn-outline">
+              查看参数跳转网关
+            </a>
+          </div>
+          <DisclosureNote />
+        </div>
+      </section>
+    </div>
+
+    <section class="jd27-section" aria-labelledby="brand-plans-heading">
+      <h2 id="brand-plans-heading" class="jd27-h2">{brand.name} 在录各梯度档位明细（合计 {brand.plans.length} 项）</h2>
+      <div class="jd27-table-scroll">
+        <table class="jd27-table">
+          <thead>
+            <tr>
+              <th>档位名</th>
+              <th>周期属性</th>
+              <th>参考标价</th>
+              <th>流量额</th>
+              <th>单吉折算</th>
+              <th>清零约定</th>
+            </tr>
+          </thead>
+          <tbody>
+            {brand.plans.map((p) => (
+              <tr>
+                <td><strong>{p.name}</strong></td>
+                <td>{formatBillingType(p.billingType)}</td>
+                <td class="jd27-mono"><strong>¥{p.priceCny}</strong></td>
+                <td class="jd27-mono">{p.trafficGb} GB</td>
+                <td class="jd27-mono" style="color: var(--jd27-teal);">{calcEffectiveGbPrice(p)}</td>
+                <td>{formatResetPolicy(p)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="jd27-section" aria-labelledby="node-engineering-notes" style="padding-top: 0;">
+      <h2 id="node-engineering-notes" class="jd27-h2">{brand.name} 节点调度与客户端搭配实务</h2>
+      <div class="jd27-grid-3">
+        {nodeGuidance.map((para, i) => (
+          <article class="jd27-card">
+            <span class="jd27-badge jd27-badge-teal jd27-mono">选型建议 0{i + 1}</span>
+            <p style="margin: 0.65rem 0 0; font-size: 0.88rem; color: var(--jd27-ink-2);">{para}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <FaqBlock items={brand.faqs} heading={`${brand.name} 专属常见问答（${brand.faqs.length} 条）`} id="brand-faq" />
+
+    {brandArticles.length > 0 && (
+      <section class="jd27-section" aria-labelledby="brand-articles-heading" style="padding-top: 0.5rem;">
+        <h2 id="brand-articles-heading" class="jd27-h2">{brand.name} 专题深研延伸阅读</h2>
+        <div class="jd27-grid-2">
+          {brandArticles.map((art) => (
+            <a href={art.targetUrl} class="jd27-card" style="display: block;">
+              <span class="jd27-badge jd27-badge-teal jd27-mono">专题篇 #{String(art.id).padStart(3, '0')} · {art.primaryKeyword}</span>
+              <div style="font-weight: 700; margin-top: 0.45rem; color: var(--jd27-ink);">{art.title}</div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="jd27-section" aria-labelledby="related-brands-heading" style="padding-top: 0.5rem;">
+      <h2 id="related-brands-heading" class="jd27-h2">相近顺位对比与站内导航</h2>
+      <div class="jd27-grid-3">
+        {neighbors.map((nb) => (
+          <div class="jd27-card">
+            <span class="jd27-badge jd27-badge-muted jd27-mono">#{nb.rank}</span>
+            <h3 class="jd27-h3" style="margin-top: 0.4rem;">
+              <a href={`/jichang-minglu/${nb.slug}/`}>{nb.name}</a>
+            </h3>
+            <p style="margin: 0; font-size: 0.84rem; color: var(--jd27-ink-2);">
+              {nb.lineType} · ¥{nb.minPriceCny} 起
+            </p>
+          </div>
+        ))}
+      </div>
+    </section>
+  </article>
+</BaseLayout>

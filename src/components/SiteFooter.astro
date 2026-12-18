@@ -1,0 +1,139 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { CLUSTERS, SITE } from '../data/site';
+import { PUBLISHED_ARTICLES } from '../lib/articles';
+import { BRANDS, HOME_FAQS, HUANQIUTI_SSOT } from '../lib/ssot';
+
+const topFive = BRANDS.slice(0, 5);
+const fixedRest = BRANDS.filter((b) => [6, 7, 8, 9].includes(b.rank));
+const totalFaqs =
+  HOME_FAQS.length +
+  BRANDS.reduce((sum, b) => sum + b.faqs.length, 0) +
+  PUBLISHED_ARTICLES.reduce((sum, a) => sum + a.faqs.length, 0);
+---
+
+<footer class="jd27-footer">
+  <div class="jd27-wrap">
+    <div class="jd27-footer-grid">
+      <!-- 区域 1：品牌叙事与定位 -->
+      <section class="jd27-footer-region" aria-labelledby="f-brand-title">
+        <h2 id="f-brand-title" class="jd27-footer-title">1 · 站点定位与档案基准</h2>
+        <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.6rem;">
+          <BrandLogo size={32} />
+          <div>
+            <strong style="color: #fff;">{SITE.name}</strong>
+            <div class="jd27-mono" style="font-size: 0.75rem; color: #b7c2bc;">2027jiediantuijian.mom</div>
+          </div>
+        </div>
+        <p style="margin: 0; font-size: 0.84rem; color: #d6dfd9;">
+          聚焦机场推荐排行榜、节点线路拓扑、地域延迟分析与 20 家现役核心机场档案，商业推广排序与实测信息严格分离标注。
+        </p>
+      </section>
+
+      <!-- 区域 2：2027 节点推荐核心榜 -->
+      <section class="jd27-footer-region" aria-labelledby="f-rank-title">
+        <h2 id="f-rank-title" class="jd27-footer-title">2 · 2027 节点推荐排行榜</h2>
+        <ul class="jd27-footer-list">
+          <li><a href="/jichang-bangdan/">20 家持久化锁定总榜</a></li>
+          {topFive.map((b) => (
+            <li>
+              <a href={`/jichang-minglu/${b.slug}/`}>
+                #{b.rank} {b.name}（¥{b.minPriceCny} 起）
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 区域 3：环球梯 #1 核心专刊 -->
+      <section class="jd27-footer-region" aria-labelledby="f-hq-title">
+        <h2 id="f-hq-title" class="jd27-footer-title">3 · 环球梯 #1 核心专刊</h2>
+        <ul class="jd27-footer-list">
+          <li><a href="/huanqiuti-zhuanqu/">环球梯第一名权威专题页</a></li>
+          <li><a href="/jichang-minglu/huanqiuti/">环球梯品牌档案与 10 问 FAQ</a></li>
+          <li><a href="/huanqiuti-zhuanqu/#plans">10 档现售 SSOT（月付 ¥{HUANQIUTI_SSOT.lowestMonthlyPriceCny} 起）</a></li>
+          <li><a href="/huanqiuti-zhuanqu/#student">学生年付 ¥{HUANQIUTI_SSOT.studentAnnualPriceCny}（{HUANQIUTI_SSOT.studentMonthlyQuotaGb}GB/月）</a></li>
+          <li><a href="/tiaozhuan/huanqiuti/">优惠码 {HUANQIUTI_SSOT.couponCode} 合规跳转入口</a></li>
+        </ul>
+      </section>
+
+      <!-- 区域 4：节点与线路专题集群 -->
+      <section class="jd27-footer-region" aria-labelledby="f-cluster-title">
+        <h2 id="f-cluster-title" class="jd27-footer-title">4 · 节点拓扑与线路专题</h2>
+        <ul class="jd27-footer-list">
+          <li><a href="/jiedian-zhuanti/">四大节点专题总览</a></li>
+          {CLUSTERS.map((c) => (
+            <li><a href={`/jiedian-zhuanti/${c.slug}/`}>{c.name}</a></li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 区域 5：重点梯队快速通道 -->
+      <section class="jd27-footer-region" aria-labelledby="f-tier-title">
+        <h2 id="f-tier-title" class="jd27-footer-title">5 · 锁定梯队品牌档案</h2>
+        <ul class="jd27-footer-list">
+          <li><a href="/jichang-minglu/">全部 20 家核心品牌名录</a></li>
+          {fixedRest.map((b) => (
+            <li>
+              <a href={`/jichang-minglu/${b.slug}/`}>
+                #{b.rank} {b.name}（{b.lineType}）
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- 区域 6：横向对比与算价工具 -->
+      <section class="jd27-footer-region" aria-labelledby="f-tools-title">
+        <h2 id="f-tools-title" class="jd27-footer-title">6 · 对比、算价与文章规划</h2>
+        <ul class="jd27-footer-list">
+          <li><a href="/duizhao-tai/">20 家品牌 1v1 横向对照台</a></li>
+          <li><a href="/suanjia-gongju/">单 GB 成本与倍率算价器</a></li>
+          <li><a href="/jiedian-wenzhang/">200 篇节点内容规划台账</a></li>
+          <li><a href="/wenda-ku/">全站问答百科中心（{totalFaqs} 条）</a></li>
+          <li><a href="/chaxun/">全站站内关键词检索</a></li>
+        </ul>
+      </section>
+
+      <!-- 区域 7：合规披露与 Telegram 联系 -->
+      <section class="jd27-footer-region" aria-labelledby="f-trust-title">
+        <h2 id="f-trust-title" class="jd27-footer-title">7 · 合规披露与官方联系</h2>
+        <ul class="jd27-footer-list">
+          <li><a href="/fangfa-yanzheng/">评测口径与数据边界声明</a></li>
+          <li><a href="/tuiguang-shuoming/">商业推广关系与佣金披露</a></li>
+          <li><a href="/guanyu-women/">关于 2027节点推荐</a></li>
+          <li><a href="/mianze-yinsi/">免责声明与隐私保护条款</a></li>
+          <li>
+            Telegram 联系方式：
+            <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer">
+              {SITE.telegramHandle}
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 区域 8：技术基建与口令摘要 -->
+      <section class="jd27-footer-region" aria-labelledby="f-meta-title">
+        <h2 id="f-meta-title" class="jd27-footer-title">8 · 现役参数与通道校验</h2>
+        <p style="margin: 0 0 0.5rem; font-size: 0.83rem; color: #d6dfd9;">
+          现役品牌严格锁定 20 家、归档套餐 78 档（含环球梯 10 档 SSOT），历史 23 家名单物理隔离，不参与现售榜单排序。
+        </p>
+        <p class="jd27-mono" style="margin: 0; font-size: 0.78rem; color: #ffd3c2;">
+          闪电鼠现行参数：iDcKeUkn / sds88<br />
+          环球梯现行参数：j5VBUvw0 / HQ66
+        </p>
+      </section>
+    </div>
+
+    <div class="jd27-footer-legal">
+      <p style="margin: 0 0 0.35rem;">
+        © {SITE.copyrightYear} {SITE.name}（{SITE.url}）。本站专注机场推荐、节点拓扑分析、协议兼容与套餐对比。
+        {SITE.disclosureText}；排行榜顺位属于本站预设商业推荐与持久化锁定排序，与客观实测结论严格区分，任何价格均以品牌官方结账页实显为准。
+      </p>
+      <p style="margin: 0;">
+        联系方式：Telegram <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer">{SITE.telegramHandle}</a>（仅用于本站编辑交流与商务合作，不代为处理任何第三方机场官网售后或退款业务）。
+      </p>
+    </div>
+  </div>
+</footer>
+<div id="jd27-toast" class="jd27-toast" role="status" aria-live="polite"></div>

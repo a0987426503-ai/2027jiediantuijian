@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404) — 2027节点推荐"
+  description="您访问的页面不存在或路径已调整，请返回 2027节点推荐 首页或使用站内搜索定位所需机场档案。"
+  canonicalPath="/404.html"
+  robots="noindex, nofollow"
+  pagefindIgnore={true}
+>
+  <section class="jd27-wrap jd27-section" style="text-align: center; padding: 3.5rem 1rem;">
+    <span class="jd27-badge jd27-badge-copper jd27-mono">HTTP 404</span>
+    <h1 class="jd27-h1">页面未能找到（404）</h1>
+    <p style="max-width: 560px; margin: 0 auto 1.5rem; color: var(--jd27-ink-2);">
+      当前访问的路径暂无内容或已被归档，建议直接返回首页查看 20 家核心机场锁定榜或使用站内全文检索。
+    </p>
+    <div style="display: flex; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+      <a href="/" class="jd27-btn jd27-btn-primary">返回首页总览</a>
+      <a href="/jichang-bangdan/" class="jd27-btn jd27-btn-teal">查看 20 家排行榜</a>
+      <a href="/chaxun/" class="jd27-btn jd27-btn-outline">站内搜索</a>
+    </div>
+  </section>
+</BaseLayout>

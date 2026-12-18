@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BRANDS, calcEffectiveGbPrice, formatBillingType, formatResetPolicy } from '../lib/ssot';
+
+const allPlans = BRANDS.flatMap((b) =>
+  b.plans.map((p) => ({
+    brandRank: b.rank,
+    brandName: b.name,
+    brandSlug: b.slug,
+    ...p,
+  }))
+);
+---
+
+<BaseLayout
+  title="单 GB 真实成本与节点倍率损耗算价器 — 2027节点推荐"
+  description="考虑节点 0.5x–3x 流量倍率、按月重置与全年总量池差异，帮助用户精确计算机场每 GB 实际支出并对比全站 78 档参考套餐。"
+  canonicalPath="/suanjia-gongju/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '算价与工具', href: '/suanjia-gongju/' },
+  ]}
+>
+  <section id="jd27-calc-root" class="jd27-wrap jd27-section">
+    <span class="jd27-badge jd27-badge-copper">实用精算工具</span>
+    <h1 class="jd27-h1">单 GB 真实成本与节点倍率损耗算价器</h1>
+
+    <div class="jd27-grid-2" style="margin: 1rem 0 2rem;">
+      <div class="jd27-card">
+        <h2 class="jd27-h2" style="font-size: 1.15rem;">输入套餐价格与倍率条件</h2>
+        <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-top: 0.75rem;">
+          <div>
+            <label for="calc-price" style="display: block; font-weight: 700; margin-bottom: 0.25rem;">套餐实付金额 (CNY ¥)</label>
+            <input id="calc-price" type="number" min="1" step="0.1" value="19" style="width: 100%; min-height: 44px; padding: 0.45rem; border: 1px solid var(--jd27-border-strong); border-radius: 6px;" />
+          </div>
+          <div>
+            <label for="calc-gb" style="display: block; font-weight: 700; margin-bottom: 0.25rem;">账面流量配额 (GB)</label>
+            <input id="calc-gb" type="number" min="1" step="1" value="110" style="width: 100%; min-height: 44px; padding: 0.45rem; border: 1px solid var(--jd27-border-strong); border-radius: 6px;" />
+          </div>
+          <div>
+            <label for="calc-cycle" style="display: block; font-weight: 700; margin-bottom: 0.25rem;">周期计费方式</label>
+            <select id="calc-cycle" style="width: 100%; min-height: 44px; padding: 0.45rem; border: 1px solid var(--jd27-border-strong); border-radius: 6px;">
+              <option value="monthly">月付 / 一次性单期</option>
+              <option value="annual">年付（按输入 GB 每月重计 × 12个月）</option>
+              <option value="onetime">一次性不限时买断（不按月清零）</option>
+            </select>
+          </div>
+          <div>
+            <label for="calc-mult" style="display: block; font-weight: 700; margin-bottom: 0.25rem;">常用节点平均流量倍率</label>
+            <select id="calc-mult" style="width: 100%; min-height: 44px; padding: 0.45rem; border: 1px solid var(--jd27-border-strong); border-radius: 6px;">
+              <option value="1">1.0x 常规主力节点（默认）</option>
+              <option value="0.5">0.5x 低倍率节点</option>
+              <option value="1.5">1.5x 中高倍率专线</option>
+              <option value="2">2.0x 专用解锁/高防节点</option>
+              <option value="3">3.0x 特殊高成本地区节点</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="jd27-card" style="background: var(--jd27-obsidian); color: #fff; border-color: #30403A;">
+        <span class="jd27-badge" style="background: #24302B; color: #FFD3C2; border: 1px solid #B84A24;">实时演算结果</span>
+        <div id="calc-out-unit" class="jd27-mono" style="font-size: 2rem; font-weight: 700; color: #FFD3C2; margin: 1rem 0 0.5rem;">
+          ¥0.173 / 有效 GB
+        </div>
+        <p id="calc-out-total" style="margin: 0 0 1rem; font-size: 0.92rem; color: #EDE8DC;"></p>
+        <div style="padding: 0.85rem; background: #24302B; border-radius: 8px; font-size: 0.86rem; color: #D6DFD9;">
+          <strong>选型提示：</strong><span id="calc-out-advice"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="jd27-grid-3" style="margin: 1.5rem 0 2rem;">
+      <article class="jd27-card">
+        <span class="jd27-badge jd27-badge-teal jd27-mono">算法原理 01</span>
+        <h3 class="jd27-h3" style="margin-top: 0.5rem;">为什么“账面单 GB 价格”容易产生幻觉？</h3>
+        <p style="margin: 0; font-size: 0.86rem; color: var(--jd27-ink-2);">
+          当某款专线的流媒体专用节点或高防出口设置 1.5x 至 3.0x 倍率时，实际消耗 1 GB 网络传输就会扣除 1.5 至 3 GB 账面配额。真正影响月支出的是“实付金额 ÷ (标称流量 ÷ 平均倍率)”。
+        </p>
+      </article>
+      <article class="jd27-card">
+        <span class="jd27-badge jd27-badge-copper jd27-mono">算法原理 02</span>
+        <h3 class="jd27-h3" style="margin-top: 0.5rem;">年缴月配与全年总量池的真实损耗差</h3>
+        <p style="margin: 0; font-size: 0.86rem; color: var(--jd27-ink-2);">
+          按自然月重置 60 GB 的年付方案在淡季用不完会归零，但在单月突发下载时也无法借用下月额度；而全年总量池允许跨月错峰透支，计算单位支出时应当按过去半年的真实月均流量而非最高月份折算。
+        </p>
+      </article>
+      <article class="jd27-card">
+        <span class="jd27-badge jd27-badge-muted jd27-mono">算法原理 03</span>
+        <h3 class="jd27-h3" style="margin-top: 0.5rem;">买断无期限包何时比低价月付更省钱？</h3>
+        <p style="margin: 0; font-size: 0.86rem; color: var(--jd27-ink-2);">
+          以每月最低约 ¥9.9 的轻月付估算，全年持续缴费接近 ¥119；若你的副卡或出差备用机一年合计仅需 20–30 GB，那么直接购入 ¥39/30GB 买断无期限包几乎可压低三分之二年度开支。
+        </p>
+      </article>
+    </div>
+
+    <h2 class="jd27-h2">全站 20 家核心品牌 78 档归档参考套餐总表</h2>
+    <p style="font-size: 0.88rem; color: var(--jd27-ink-2);">
+      参考来源口径：2026-12 最新归档资料。实际选购请以品牌官方结账页实显为准。
+    </p>
+    <div class="jd27-table-scroll">
+      <table class="jd27-table">
+        <thead>
+          <tr>
+            <th>顺位 / 品牌</th>
+            <th>档位名</th>
+            <th>周期属性</th>
+            <th>参考标价</th>
+            <th>流量额</th>
+            <th>单吉折算</th>
+            <th>清零约定</th>
+          </tr>
+        </thead>
+        <tbody>
+          {allPlans.map((p) => (
+            <tr>
+              <td>
+                <a href={`/jichang-minglu/${p.brandSlug}/`} style="font-weight: 700;">
+                  #{p.brandRank} {p.brandName}
+                </a>
+              </td>
+              <td>{p.name}</td>
+              <td>{formatBillingType(p.billingType)}</td>
+              <td class="jd27-mono">¥{p.priceCny}</td>
+              <td class="jd27-mono">{p.trafficGb} GB</td>
+              <td class="jd27-mono" style="color: var(--jd27-teal);">{calcEffectiveGbPrice(p)}</td>
+              <td style="font-size: 0.8rem; color: var(--jd27-ink-2);">{formatResetPolicy(p)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

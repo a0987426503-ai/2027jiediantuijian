@@ -1,0 +1,137 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CLUSTERS, type ClusterMeta } from '../../data/site';
+import { ARTICLES_PLAN, BRANDS } from '../../lib/ssot';
+import { PUBLISHED_SLUG_SET, getPublishedArticlesByCluster } from '../../lib/articles';
+
+export function getStaticPaths() {
+  return CLUSTERS.map((cluster) => ({
+    params: { cluster: cluster.slug },
+    props: { cluster },
+  }));
+}
+
+interface Props {
+  cluster: ClusterMeta;
+}
+
+const { cluster } = Astro.props;
+const clusterPlans = ARTICLES_PLAN.plans.filter((p) => p.cluster === cluster.slug);
+const publishedInCluster = getPublishedArticlesByCluster(cluster.slug);
+const topThree = BRANDS.slice(0, 3);
+const batchLabel = (b: string) => {
+  if (b === 'TASK 02-01') return '第1批 · 20篇（已发）';
+  if (b === 'TASK 02-02') return '第2批 · 20篇（已发）';
+  if (b === 'TASK 02-03') return '第3批 · 100篇（已发）';
+  return '第4批 · 60篇（已发）';
+};
+---
+
+<BaseLayout
+  title={`${cluster.name}（${cluster.code}）：核心角度与深度文章专题 — 2027节点推荐`}
+  description={cluster.shortDesc}
+  canonicalPath={`/jiedian-zhuanti/${cluster.slug}/`}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '节点与线路', href: '/jiedian-zhuanti/' },
+    { name: cluster.name, href: `/jiedian-zhuanti/${cluster.slug}/` },
+  ]}
+>
+  <section class="jd27-wrap jd27-section">
+    <span class="jd27-badge jd27-badge-teal jd27-mono">{cluster.code} · 专题首页</span>
+    <h1 class="jd27-h1">{cluster.name}</h1>
+
+    <div class="jd27-answer-box">
+      <p style="margin: 0;">
+        <strong>专题核心定位：</strong>{cluster.shortDesc} 本专题合计规划 <strong>{clusterPlans.length} 篇</strong>深度研究文章（当前已全面刊载上线 <strong>{publishedInCluster.length} 篇</strong>）。
+      </p>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1rem 0 1.25rem;">
+      {cluster.focusAngles.map((angle) => (
+        <span class="jd27-badge jd27-badge-copper">{angle}</span>
+      ))}
+    </div>
+
+    {publishedInCluster.length > 0 && (
+      <section style="margin: 1.5rem 0 2rem;" aria-labelledby="cluster-published-h">
+        <h2 id="cluster-published-h" class="jd27-h2">本专题已刊载深度文章（{publishedInCluster.length} 篇）</h2>
+        <div class="jd27-grid-2">
+          {publishedInCluster.map((art) => (
+            <article class="jd27-card">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;">
+                <span class="jd27-badge jd27-badge-teal jd27-mono">#{String(art.id).padStart(3, '0')} · {art.primaryKeyword}</span>
+                <span class="jd27-mono" style="font-size: 0.76rem; color: var(--jd27-ink-muted);">{art.readingMinutes} 分钟 · 10 FAQ</span>
+              </div>
+              <h3 class="jd27-h3" style="margin-top: 0.5rem;">
+                <a href={art.targetUrl} style="color: var(--jd27-ink);">{art.title}</a>
+              </h3>
+              <p style="margin: 0.35rem 0 0.6rem; font-size: 0.85rem; color: var(--jd27-ink-2);">{art.metaDescription}</p>
+              <a href={art.targetUrl} style="font-weight: 700; font-size: 0.85rem;">打开专题正文 →</a>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <div class="jd27-grid-3" style="margin-bottom: 1.75rem;">
+      {cluster.editorialNotes.map((note, idx) => (
+        <article class="jd27-card">
+          <span class="jd27-badge jd27-badge-teal jd27-mono">架构准则 0{idx + 1}</span>
+          <p style="margin: 0.55rem 0 0; font-size: 0.87rem; color: var(--jd27-ink-2);">{note}</p>
+        </article>
+      ))}
+    </div>
+
+    <h2 class="jd27-h2">关联首选梯队档案</h2>
+    <div class="jd27-grid-3" style="margin-bottom: 2rem;">
+      {topThree.map((b) => (
+        <article class="jd27-card">
+          <span class="jd27-badge jd27-badge-copper jd27-mono">#{b.rank} {b.name}</span>
+          <p style="margin: 0.5rem 0; font-size: 0.85rem; color: var(--jd27-ink-2);">{b.lineType} · ¥{b.minPriceCny}起</p>
+          <a href={`/jichang-minglu/${b.slug}/`} style="font-weight: 700; font-size: 0.85rem;">查看完整品牌档案 →</a>
+        </article>
+      ))}
+    </div>
+
+    <h2 class="jd27-h2">本专题全辑选题明细（已发 {publishedInCluster.length} 篇 / 规划共 {clusterPlans.length} 篇）</h2>
+    <div class="jd27-table-scroll">
+      <table class="jd27-table">
+        <thead>
+          <tr>
+            <th>编号</th>
+            <th>所属批次</th>
+            <th>标题、状态与解答切口</th>
+            <th>主关键词</th>
+            <th>意图与受众定位</th>
+          </tr>
+        </thead>
+        <tbody>
+          {clusterPlans.map((p) => {
+            const isLive = PUBLISHED_SLUG_SET.has(p.slug);
+            return (
+              <tr>
+                <td class="jd27-mono">篇目 {p.id}</td>
+                <td>
+                  <span class:list={['jd27-badge', isLive ? 'jd27-badge-teal' : 'jd27-badge-muted']}>
+                    {batchLabel(p.batch)}
+                  </span>
+                </td>
+                <td>
+                  {isLive ? (
+                    <a href={p.targetUrl} style="font-weight: 700; color: var(--jd27-ink);">{p.title}</a>
+                  ) : (
+                    <strong>{p.title}</strong>
+                  )}
+                  <div style="font-size: 0.78rem; color: var(--jd27-ink-muted); margin-top: 0.2rem;">{p.coreQuestion}</div>
+                </td>
+                <td class="jd27-mono" style="font-size: 0.8rem; color: var(--jd27-teal);">{p.primaryKeyword}</td>
+                <td style="font-size: 0.78rem; color: var(--jd27-ink-2);">{p.searchIntent} · {p.targetAudience}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</BaseLayout>

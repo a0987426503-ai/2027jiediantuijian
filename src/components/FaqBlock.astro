@@ -1,0 +1,32 @@
+---
+interface FaqItem {
+  id?: string;
+  question: string;
+  answer: string;
+}
+
+interface Props {
+  items: FaqItem[];
+  heading?: string;
+  id?: string;
+}
+const { items, heading = '常见核心问答（FAQ）', id = 'faq-section' } = Astro.props;
+---
+
+<section id={id} class="jd27-section" aria-labelledby={`${id}-heading`}>
+  <h2 id={`${id}-heading`} class="jd27-h2">{heading}</h2>
+  <p style="margin: 0 0 1rem; color: var(--jd27-ink-2); font-size: 0.92rem;">
+    本栏共计收录 {items.length} 则实操问与答，全数同步写入页面内嵌结构化问答元数据，内容仅依已核验资料口径严谨作答。
+  </p>
+  <div>
+    {items.map((item, idx) => (
+      <article class="jd27-faq-item">
+        <h3 class="jd27-faq-q">
+          <span class="jd27-mono" style="color: var(--jd27-copper); margin-right: 0.35rem;">Q{idx + 1}.</span>
+          {item.question}
+        </h3>
+        <p class="jd27-faq-answer">{item.answer}</p>
+      </article>
+    ))}
+  </div>
+</section>

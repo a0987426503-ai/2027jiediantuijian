@@ -1,0 +1,226 @@
+# 2027节点推荐 — 全站核心实体、SSOT 与全四批 200 篇已刊载文章全量摘要
+
+- 站点名称: 2027节点推荐
+- 规范域名: https://2027jiediantuijian.mom/
+- 定位: 机场推荐与节点选型评测平台
+- 现役核心品牌总数: 20 家（严格隔离历史 23 家归档资料）
+- 固定第一名主推品牌: 环球梯（10 档现售 SSOT，最低月付 ¥19/110GB，学生年付 ¥96/60GB月，优惠码 HQ66；已取消 15 元套餐永久禁售）
+- 第4–6名随机持久化组: 榴莲云、闪电鼠、神行加速（闪电鼠现行推广代码 iDcKeUkn，优惠码 sds88）
+- 第7–9名固定品牌: 第7名闪跃、第8名极连云、第9名光速云
+- 四大节点专题:
+  1. /jiedian-zhuanti/diyu-jiedian/ (地域节点拓扑与跨境落地选型)
+  2. /jiedian-zhuanti/xianlu-jiagou/ (IEPL/IPLC/BGP 专线骨干与中转架构)
+  3. /jiedian-zhuanti/xieyi-kehuduan/ (VLESS/Trojan/Hysteria2 协议与客户端调度)
+  4. /jiedian-zhuanti/taocan-bikeng/ (20家机场实盘节点档案与消费避坑)
+- 已完成文章进度: 第一至四批（20+20+100+60）合计 200 篇已全部正式刊载完成（全站共 237 个可索引页面，含 2,210 条独立 FAQ），实现 200/200 篇规划完结。
+- 商业关系披露: 含推广链接，通过链接注册可能为本站带来佣金
+- 联系渠道: Telegram @swbl1100 (https://t.me/swbl1100)
+
+## 第一批 20 篇已刊载文章主关键词映射（#001–#020）
+- [环球梯节点评测] https://2027jiediantuijian.mom/jiedian-wenzhang/huanqiuti-iepl-node-topology/ — 环球梯 IEPL 节点架构深度拆解：物理专线选路与 10 档现售方案匹配指南
+- [香港日本新加坡节点对比] https://2027jiediantuijian.mom/jiedian-wenzhang/hk-vs-jp-vs-sg-node-latency-atlas/ — 香港、日本与新加坡三地节点拓扑对比：物理距离、绕路风险与低延迟优选逻辑
+- [大佬云节点测评] https://2027jiediantuijian.mom/jiedian-wenzhang/dalaoyun-node-tier-and-iepl-dispatch/ — 大佬云全系节点选型解析：7 档计费阶梯与双线专用出口适配逻辑
+- [云界线节点评测] https://2027jiediantuijian.mom/jiedian-wenzhang/yunjixiexian-minimal-node-strategy/ — 云界线精简双档节点使用策略：22 元 150GB 月付与 96 元年付如何卡准配额
+- [闪电鼠新版通道与节点] https://2027jiediantuijian.mom/jiedian-wenzhang/shandianshu-node-profile-and-new-channel/ — 闪电鼠新版推广渠道核验与节点档位拆解：轻快、疾速、雷霆三梯度实战选型
+- [榴莲云大流量节点] https://2027jiediantuijian.mom/jiedian-wenzhang/liulianyun-high-traffic-node-planning/ — 榴莲云 140GB 至 750GB 大容量节点调度攻略：全屋流媒体与多设备分配方案
+- [神行加速节点矩阵] https://2027jiediantuijian.mom/jiedian-wenzhang/shenxingjiasu-balanced-node-matrix/ — 神行加速 260GB/520GB 节点配比分析：IEPL 与 IPLC 双线场景下的延迟均衡点
+- [闪跃1TB弹性节点] https://2027jiediantuijian.mom/jiedian-wenzhang/shanyue-8rmb-probe-and-1tb-pool/ — 闪跃 8 元微光试探与 134 元 1TB 弹性总量节点架构：低成本验线与波峰调度法
+- [极连云双协议节点] https://2027jiediantuijian.mom/jiedian-wenzhang/jilianyun-dual-protocol-trojan-vless/ — 极连云 Trojan + VLESS 双协议节点兼容性解剖：9.9 元低门槛月付如何构建防阻断备线
+- [光速云独立官网与节点] https://2027jiediantuijian.mom/jiedian-wenzhang/guangsuyun-official-domain-and-200gb/ — 光速云独立主域核验与 28 元 200GB 节点定位：中阶纯月付如何兼顾直连与专线
+- [IEPL与IPLC区别] https://2027jiediantuijian.mom/jiedian-wenzhang/iepl-vs-iplc-vs-bgp-transit-anatomy/ — IEPL、IPLC 与 BGP 中转节点传输原理对照：从国际海缆入口到跨境延迟波动的根因解析
+- [AI工具节点隔离方案] https://2027jiediantuijian.mom/jiedian-wenzhang/ai-coding-and-llm-node-isolation/ — AI 编程与大模型对话专用节点隔离方案：解决美日新出口风控与频繁断连的架构法则
+- [VLESS与Trojan协议对比] https://2027jiediantuijian.mom/jiedian-wenzhang/vless-reality-vs-trojan-vs-hysteria2/ — 主流无冗余传输栈在节点链路中的分工：抗干扰、握手速度与终端核心选配
+- [Mihomo节点调度策略] https://2027jiediantuijian.mom/jiedian-wenzhang/mihomo-urltest-fallback-loadbalance/ — 自动测速、故障倒换与多路轮询策略组实操禁忌：保护会话连续性的节点调度法
+- [美国西海岸节点延迟] https://2027jiediantuijian.mom/jiedian-wenzhang/us-west-vs-us-east-node-routing/ — 美国节点选圣何塞、洛杉矶还是纽约？太平洋海缆传输耗时与跨洲业务分流建议
+- [流媒体节点倍率与带宽] https://2027jiediantuijian.mom/jiedian-wenzhang/streaming-4k-node-bandwidth-and-multiplier/ — 4K 流媒体与重度视频节点承载力评估：区分峰值带宽、晚高峰吞吐与 0.5x–3x 流量倍率陷阱
+- [双机场备用节点搭配] https://2027jiediantuijian.mom/jiedian-wenzhang/dual-airport-entry-heterogeneous-failover/ — 双机场异构节点冗余方案：主用 IEPL 专线搭配 BGP 混合或不限时备线的实战组合
+- [节点流量倍率计算] https://2027jiediantuijian.mom/jiedian-wenzhang/node-multiplier-math-and-true-gb-cost/ — 节点流量倍率账单解剖：0.2x 公益节点与 2x 解锁节点怎样改写你的真实每 GB 支出
+- [sing-box防DNS泄漏] https://2027jiediantuijian.mom/jiedian-wenzhang/sing-box-ruleset-and-dns-leak-prevention/ — 现代双核心规则集分流防漏流实务：避免本地域名解析污染与直连绕过
+- [手机节点断流优化] https://2027jiediantuijian.mom/jiedian-wenzhang/mobile-5g-wifi-handoff-node-stability/ — 移动端 5G 与 Wi-Fi 切换时的节点假死根因：Keep-Alive 复用、省电策略与快速重连参数
+
+## 第二批 20 篇已刊载文章主关键词映射（#021–#040）
+- [飞V机场节点分析] https://2027jiediantuijian.mom/jiedian-wenzhang/feiv-iepl-bgp-hybrid-node-analysis/ — 飞V IEPL/BGP 混合架构实盘拆解：380GB 甜点进阶档与 130GB 不限时备线定位
+- [灵动云节点与年付] https://2027jiediantuijian.mom/jiedian-wenzhang/lingdongyun-custom-70gb-vs-150gb-onetime/ — 灵动云双协议与年度弹性总量解读：99 元全年 70GB 池与 199 元不限时包怎么选
+- [梯子云保活年付评测] https://2027jiediantuijian.mom/jiedian-wenzhang/tiziyun-89rmb-annual-keepalive-guide/ — 梯子云 89 元保活年付实操定位：60GB/月与 120GB 不限时包的轻度备线价值
+- [速界年付节点核算] https://2027jiediantuijian.mom/jiedian-wenzhang/sujie-90rmb-70gb-annual-value-audit/ — 速界 90 元 70GB/月年付核算：如何以更低年度门槛获取 840GB 总量配额
+- [边缘节点机场评测] https://2027jiediantuijian.mom/jiedian-wenzhang/bianyuanjiedian-iplc-vless-profile/ — 边缘节点 IPLC 专线档案解读：22 元 120GB 标准月付与 98 元年付使用边界
+- [快狸年付节点算价] https://2027jiediantuijian.mom/jiedian-wenzhang/kuaili-annual-30-to-50gb-conservative-math/ — 快狸 120 元年付保守算价模型：区间配额下的 30GB 下限折算与 kl888 核验逻辑
+- [暮光加速节点分析] https://2027jiediantuijian.mom/jiedian-wenzhang/muguangjiasu-300gb-40rmb-and-annual-pool/ — 第16名暮光加速节点配额算账：辨析月度重计300GB与全年共用总池口径差异
+- [光年梯节点评测] https://2027jiediantuijian.mom/jiedian-wenzhang/guangnianti-18rmb-110gb-entry-benchmark/ — 光年梯 18 元 110GB 与 34 元 220GB 阶梯剖析：20 元内 IEPL 专线入门新基准
+- [隐形人机场节点评测] https://2027jiediantuijian.mom/jiedian-wenzhang/yinxingren-109rmb-80gb-monthly-annual/ — 隐形人 109 元 80GB/月年付深度算账：每月多 20GB 缓冲区与 360GB 黄金月付价值
+- [浪网节点架构评测] https://2027jiediantuijian.mom/jiedian-wenzhang/langwang-bgp-trojan-and-180gb-onetime/ — 浪网 BGP 多线入口与 180GB 不限时买断架构：作为跨运营商容灾第二线路的价值评估
+- [可信云节点与排位解析] https://2027jiediantuijian.mom/jiedian-wenzhang/kexinyun-rank20-and-persisted-lock-truth/ — 可信云为什么排在第 20 名？解读持久化随机排位机制与 25 元/96 元双档实际成色
+- [机场国内入口城市选择] https://2027jiediantuijian.mom/jiedian-wenzhang/guangdong-vs-shanghai-vs-beijing-entry-corridor/ — 粤港、沪日韩与京津冀北方跨境入口网关对比：为什么同一机场在不同省份延迟差出一倍
+- [三网跨境骨干网对比] https://2027jiediantuijian.mom/jiedian-wenzhang/chinanet-163-vs-cn2-gia-vs-cmin2-cuii/ — 家用宽带跨网瓶颈诊断：国际出口拥塞与机场前置中转入口的协同原理
+- [台湾韩国节点用途] https://2027jiediantuijian.mom/jiedian-wenzhang/taiwan-and-korea-nodes-use-cases/ — 台湾与韩国节点在机场拓扑中的独特分工：繁体中文流媒体、低延迟游戏辅助与日港分流替代
+- [欧洲节点德国英国推荐] https://2027jiediantuijian.mom/jiedian-wenzhang/uk-de-nl-european-node-selection/ — 欧洲节点（英国伦敦、德国法兰克福、荷兰阿姆斯特丹）选型：跨境电商、GDPR 合规与欧区开发加速
+- [原生IP与广播IP区别] https://2027jiediantuijian.mom/jiedian-wenzhang/native-ip-vs-broadcast-ip-node-truth/ — 原生 IP、家宽住宅 IP 与机房广播 IP 节点辨析：别再为用不上的“双 ISP”营销词多花溢价
+- [桌面代理接管模式选型] https://2027jiediantuijian.mom/jiedian-wenzhang/clash-verge-rev-mihomo-tun-vs-system-proxy/ — 桌面终端走虚拟网卡还是本地端口代理？三层路由接管与节点响应权衡
+- [Shadowrocket节点配置] https://2027jiediantuijian.mom/jiedian-wenzhang/shadowrocket-ios-node-rule-optimization/ — 苹果掌上端节点分组与续航优化：按需规则、应用层测距与后台节能技巧
+- [软路由OpenClash节点策略] https://2027jiediantuijian.mom/jiedian-wenzhang/openwrt-openclash-router-node-dispatch/ — 家庭智能旁路由全屋节点编排：按内网设备与目的域名隔离防跑空配额
+- [晚高峰节点丢包排查] https://2027jiediantuijian.mom/jiedian-wenzhang/peak-hour-packet-loss-and-jitter-diagnosis/ — 晚高峰 20:00–23:00 节点抖动与丢包排查手册：区分本地 Wi-Fi、运营商限速与入口拥堵
+
+## 第三批 100 篇已刊载文章主关键词映射（#041–#140）
+- [香港节点ASN类型] https://2027jiediantuijian.mom/jiedian-wenzhang/hk-node-cn2-vs-hkbn-vs-hgc-landing/ — 香港节点落地 ASN 深度区分：HKBN、HGC、CMI 与数据中心段的不同适用面
+- [日本东京大阪节点] https://2027jiediantuijian.mom/jiedian-wenzhang/jp-tokyo-vs-osaka-node-routing/ — 日本节点东京与大阪机房选路分析：IIJ、SoftBank 与 NTT 线路晚高峰特征
+- [新加坡节点绕港排查] https://2027jiediantuijian.mom/jiedian-wenzhang/sg-node-direct-vs-hk-relay-latency/ — 新加坡节点直连海缆与绕港二跳路径剖析：物理里程差如何拉大往返耗时
+- [美西三城节点对比] https://2027jiediantuijian.mom/jiedian-wenzhang/us-sanjose-vs-losangeles-vs-seattle/ — 美西三城节点对比：洛杉矶、圣何塞与西雅图落地对开发和流媒体差异
+- [美东阿什本节点] https://2027jiediantuijian.mom/jiedian-wenzhang/us-east-ashburn-virginia-cloud-access/ — 美东阿什本节点专题：连接 AWS US-East、GitHub 与美东学术库的直达价值
+- [韩国首尔节点评测] https://2027jiediantuijian.mom/jiedian-wenzhang/kr-seoul-node-low-congestion-benefit/ — 韩国首尔节点避堵攻略：什么时候用韩国跳板比拥挤的香港节点更顺畅
+- [台湾台北节点推荐] https://2027jiediantuijian.mom/jiedian-wenzhang/tw-taipei-node-region-lock-guide/ — 台湾台北节点地域解锁与中文交互表现：低延迟繁体区专用分流建议
+- [英国伦敦节点推荐] https://2027jiediantuijian.mom/jiedian-wenzhang/uk-london-node-cross-border-finance/ — 英国伦敦节点选型指南：英区跨境税务后台、学术库与欧陆备用跳转
+- [德国法兰克福节点] https://2027jiediantuijian.mom/jiedian-wenzhang/de-frankfurt-de-cix-hub-advantage/ — 德国法兰克福节点作为欧洲枢纽的价值：为什么跨境欧区业务常优先挂德国
+- [荷兰阿姆斯特丹节点] https://2027jiediantuijian.mom/jiedian-wenzhang/nl-amsterdam-cdn-edge-routing/ — 荷兰阿姆斯特丹节点解析：西欧高速 CDN 枢纽与隐私中立环境参考
+- [加拿大节点推荐] https://2027jiediantuijian.mom/jiedian-wenzhang/ca-toronto-vancouver-north-america/ — 加拿大温哥华与多伦多节点分工：北美北线低竞争出口与双语区适配
+- [澳洲悉尼节点] https://2027jiediantuijian.mom/jiedian-wenzhang/au-sydney-melbourne-oceania-node/ — 澳洲悉尼节点定位指南：南半球海缆路径耗时与澳新业务直连优化
+- [东南亚节点选型] https://2027jiediantuijian.mom/jiedian-wenzhang/my-kl-and-th-bkk-southeast-asia/ — 马来西亚与泰国节点应用场景：东南亚跨境电商后台与低价数字服务定位
+- [土耳其阿根廷节点风险] https://2027jiediantuijian.mom/jiedian-wenzhang/tr-and-ar-low-cost-region-nodes/ — 土耳其与阿根廷冷门地区节点使用边界：跨区账号风控与高延迟容忍提示
+- [印度孟买节点] https://2027jiediantuijian.mom/jiedian-wenzhang/in-mumbai-bangalore-dev-cloud-nodes/ — 印度孟买节点在亚太开源镜像与南亚区服务测试中的特殊辅助作用
+- [法国瑞士节点] https://2027jiediantuijian.mom/jiedian-wenzhang/fr-paris-and-ch-zurich-privacy-nodes/ — 法国巴黎与瑞士苏黎世节点特征：欧洲多语区访问与高隐私意识环境参考
+- [Anycast节点定位辨析] https://2027jiediantuijian.mom/jiedian-wenzhang/edge-anycast-node-vs-dedicated-vm/ — Anycast 任播节点与独立地域虚拟机落地：警惕虚假定位国别旗帜陷阱
+- [节点EDNS解析影响] https://2027jiediantuijian.mom/jiedian-wenzhang/node-dns-edns-client-subnet-impact/ — 节点 DNS 启用 EDNS 与否对 CDN 就近解析和流媒体定位的直接干扰
+- [双栈IPv6节点] https://2027jiediantuijian.mom/jiedian-wenzhang/ipv4-only-vs-dualstack-ipv6-nodes/ — 纯 IPv4 节点与双栈 IPv6 落地节点选型：解锁特定站点与避开局部断流
+- [跨境电商节点隔离] https://2027jiediantuijian.mom/jiedian-wenzhang/cross-border-ecommerce-multi-ip-hygiene/ — 跨境电商独立站运营如何隔离店铺后台 IP 与日常浏览节点的防关联规范
+- [科研文献节点分流] https://2027jiediantuijian.mom/jiedian-wenzhang/academic-research-scholar-ieee-node/ — 学术检索与预印本拉取专属节点分流：稳态衔接海外文献库的出口编排
+- [开发者CLI节点加速] https://2027jiediantuijian.mom/jiedian-wenzhang/github-docker-npm-cli-node-acceleration/ — 开发者工具链节点加速实操：Git、Docker Pull、Cargo 与 npm 低中断调优
+- [短视频节点地域要求] https://2027jiediantuijian.mom/jiedian-wenzhang/tiktok-and-short-video-region-purity/ — 短视频跨区运营对落地节点地域纯净度与时区语言匹配度的严苛条件
+- [全球多地区分流矩阵] https://2027jiediantuijian.mom/jiedian-wenzhang/multi-region-smart-routing-matrix/ — 全球多地区节点分流矩阵设计：把亚洲低延迟、欧美 AI 与冷门区各归其位
+- [节点实际落地检测] https://2027jiediantuijian.mom/jiedian-wenzhang/node-geofence-drift-detection-guide/ — 自查机场节点“表里不一”问题：识别挂香港名字实际落地在美东或新加坡的办法
+- [电信宽带机场节点] https://2027jiediantuijian.mom/jiedian-wenzhang/china-telecom-evening-route-selection/ — 中国电信宽带用户挑机场节点守则：为什么公网直连晚八点必炸而专线能扛住
+- [联通宽带节点选择] https://2027jiediantuijian.mom/jiedian-wenzhang/china-unicom-as4837-vs-iepl-nodes/ — 中国联通宽带接入节点对比：自有出国余量下还需要买 IEPL 专线机场吗
+- [移动宽带节点推荐] https://2027jiediantuijian.mom/jiedian-wenzhang/china-mobile-qoe-and-bgp-entry-fix/ — 中国移动宽带防跨网墙中墙：挑选带有移动 BGP 入口与 CMIN2 适配节点的技巧
+- [校园网节点穿透] https://2027jiediantuijian.mom/jiedian-wenzhang/campus-network-drcom-node-penetration/ — 高校校园网与企业内网复杂 NAT 环境下，哪类入口端口与传输协议更易穿透
+- [广港入口低延迟] https://2027jiediantuijian.mom/jiedian-wenzhang/guangdong-transit-entry-hongkong-edge/ — 深港与广港陆缆物理入口架构科普：华南近邻汇聚缩短跨境光程的机理
+- [沪日入口走廊] https://2027jiediantuijian.mom/jiedian-wenzhang/shanghai-jiangsu-transit-to-tokyo/ — 沪日海缆入口走廊剖析：华东用户访问日本与美西节点的跳数优势来源
+- [华北日韩节点入口] https://2027jiediantuijian.mom/jiedian-wenzhang/beijing-tianjin-korea-japan-north-route/ — 华北入口经青岛/沈阳/北京对日韩通道的路由特征与跨区延迟核算
+- [直连与中转节点区别] https://2027jiediantuijian.mom/jiedian-wenzhang/single-hop-direct-vs-relay-entry-node/ — 直连节点与境内中转节点架构差异：公网裸奔掉包与前置端口转发的本质区别
+- [节点BBR拥塞控制] https://2027jiediantuijian.mom/jiedian-wenzhang/tcp-bbr-congestion-control-on-nodes/ — 节点服务器启用 BBR 拥塞控制对跨洋长肥管道（LFN）下载速度的实际增益
+- [UDP限速与节点QoS] https://2027jiediantuijian.mom/jiedian-wenzhang/quic-udp-qos-by-domestic-isps/ — 国内运营商对高并发 UDP/QUIC 流量晚高峰限速（QoS）原理及协议应对策略
+- [隧道MTU分片优化] https://2027jiediantuijian.mom/jiedian-wenzhang/mtu-mss-clamping-for-tunnel-packets/ — 跨境加密隧道封装引起的 MTU 分片丢包现象与客户端/路由 MSS 钳制调校
+- [节点带宽超售识别] https://2027jiediantuijian.mom/jiedian-wenzhang/node-overselling-and-peak-bandwidth-math/ — 透视机场服务器“共享 10Gbps 带宽”超售现象：如何从晚高峰波动识别高负载节点
+- [入口落地分离架构] https://2027jiediantuijian.mom/jiedian-wenzhang/inbound-outbound-separation-architecture/ — 前店后厂式“入口机 + 落地机”分离架构：为什么换个国内入口就能救活海外老节点
+- [TLS1.3节点握手提速] https://2027jiediantuijian.mom/jiedian-wenzhang/tls-1-3-0rtt-handshake-latency-gain/ — TLS 1.3 与 0-RTT 会话复用在高频网页小包交互场景下对节点体感的提速效应
+- [VLESS传输层对比] https://2027jiediantuijian.mom/jiedian-wenzhang/ws-vs-grpc-vs-tcp-vision-transport/ — VLESS 底层承载传输对比：WebSocket、gRPC 与 XTLS-Vision 各自适用什么网络
+- [SSH长连接节点保活] https://2027jiediantuijian.mom/jiedian-wenzhang/idle-timeout-and-tcp-keepalive-tuning/ — 远程 SSH 与数据库管理频繁被节点断开？调整空闲超时与心跳包保活间隔
+- [海缆故障节点避险] https://2027jiediantuijian.mom/jiedian-wenzhang/submarine-cable-outage-rerouting-impact/ — 亚太海底光缆故障突发期间：为什么单一落地地区的机场全线瘫痪而多区域备份无恙
+- [CDN前端中转节点] https://2027jiediantuijian.mom/jiedian-wenzhang/anycast-cdn-fronting-vs-direct-entry/ — CDN 优选前端接入与直连专线入网对比：延迟代价与突发抗阻断折中
+- [节点并发连接上限] https://2027jiediantuijian.mom/jiedian-wenzhang/high-concurrency-connection-limits-on-nodes/ — 多设备开发机打开上百并发连接时触发机场单节点连接数保护与卡死的成因
+- [真连接与Ping区别] https://2027jiediantuijian.mom/jiedian-wenzhang/true-latency-url-test-vs-icmp-ping/ — 本地回显极快却网页白屏？辨析底层连通探测与应用层真连接测速口径
+- [去回程路由不对称] https://2027jiediantuijian.mom/jiedian-wenzhang/symmetric-vs-asymmetric-routing-jitter/ — 去程与回程路由不对称导致的单向高抖动现象：为什么测速下载快上传却卡顿
+- [CDN与SNI分流错误] https://2027jiediantuijian.mom/jiedian-wenzhang/cdn-domain-sni-routing-mistakes/ — 把海外 CDN 节点误塞入直连列表或反向代理环路引起的延迟翻倍排错
+- [独享IP与共享节点对比] https://2027jiediantuijian.mom/jiedian-wenzhang/dedicated-enterprise-ip-vs-shared-pool/ — 独享落地静态出口与机场共享节点池成本差距测算：什么时候必须买独享 VPS
+- [双宽带节点负载均衡] https://2027jiediantuijian.mom/jiedian-wenzhang/dual-isp-failover-on-openwrt-mwan3/ — 家庭双宽带（电信+移动）配合软路由异网节点分配实现真正意义的高可用出口
+- [节点性能测试口径] https://2027jiediantuijian.mom/jiedian-wenzhang/objective-node-benchmark-reproducibility/ — 为什么本站坚持“未实测不乱写测速值”：搭建可复现的节点性能记录表格规范
+- [ClashVerge与Mihomo对比] https://2027jiediantuijian.mom/jiedian-wenzhang/mihomo-party-and-clash-verge-rev-diff/ — 桌面端双内核客户端横评：节点覆写能力、常驻内存开销与长期运维比较
+- [FlClash节点配置] https://2027jiediantuijian.mom/jiedian-wenzhang/flclash-cross-platform-flutter-guide/ — 多终端轻量代理工具统一界面实操：跨系统规则同步与低占用接管要点
+- [多内核节点测速对比] https://2027jiediantuijian.mom/jiedian-wenzhang/v2rayn-7x-windows-xray-singbox-cores/ — 多内核桌面工具节点真连接测试对比：Xray 与 sing-box 分流延迟标尺解析
+- [v2rayNG分应用节点] https://2027jiediantuijian.mom/jiedian-wenzhang/v2rayng-android-per-app-proxy-setup/ — 安卓端按应用白名单精细路由：国内高频金融软件放行与出海应用定向绑定
+- [Stash多端节点同步] https://2027jiediantuijian.mom/jiedian-wenzhang/stash-macos-ios-icloud-sync-nodes/ — macOS 与 iOS 联动神器 Stash：通过 iCloud 同步 20 家机场节点策略组与脚本覆写
+- [QuantumultX策略树] https://2027jiediantuijian.mom/jiedian-wenzhang/quantumult-x-policy-priority-tree/ — Quantumult X（圈 X）多级策略组树设计：为 AI、流媒体与日常网页挂接不同机场
+- [Surge节点调度] https://2027jiediantuijian.mom/jiedian-wenzhang/surge-macos-ios-enhanced-mode-nodes/ — Surge 增强模式与 VIF 虚拟网卡节点调度指南：高阶用户的精细分流与性能代价
+- [Karing客户端节点] https://2027jiediantuijian.mom/jiedian-wenzhang/karing-singbox-all-in-one-beginner/ — 单套通用规则导入多家订阅实务：开源全平台新手客户端快速上手边界
+- [Hiddify客户端评测] https://2027jiediantuijian.mom/jiedian-wenzhang/hiddify-open-source-client-audit/ — 开源跨端客户端 Hiddify 节点兼容度检验：自动内核适配与极简开关边界
+- [NekoBox安卓节点] https://2027jiediantuijian.mom/jiedian-wenzhang/nekobox-for-android-singbox-routing/ — Android 平台 NekoBox 接入 VLESS/Trojan 机场节点：自定义路由与分应用规则
+- [无界面主机节点托管] https://2027jiediantuijian.mom/jiedian-wenzhang/linux-desktop-systemd-mihomo-daemon/ — 服务器与科研主机无图形界面节点托管：持久化守护进程与多节点平滑热切换
+- [WSL2节点代理打通] https://2027jiediantuijian.mom/jiedian-wenzhang/wsl2-and-docker-desktop-proxy-bridge/ — Windows WSL2 与 Docker 容器内无法复用宿主机机场节点？虚拟网桥与镜像代理打通法
+- [苹果终端节点环境变量] https://2027jiediantuijian.mom/jiedian-wenzhang/macos-pfctl-and-terminal-env-vars/ — 苹果电脑命令行工具接入境外节点端口与系统环境变量切换技巧
+- [本地脚本节点重排] https://2027jiediantuijian.mom/jiedian-wenzhang/subscription-override-yaml-for-nodes/ — 通过本地覆写脚本重排机场节点分组：在不改动源订阅下自定义地区策略
+- [二进制分流规则精简] https://2027jiediantuijian.mom/jiedian-wenzhang/geosite-and-geoip-to-mrs-binary-rules/ — 精简路由分流数据库体积：二进制规则集如何减轻老旧网关加载节点时的内存压力
+- [订阅格式转换隐私保护] https://2027jiediantuijian.mom/jiedian-wenzhang/subscription-converter-privacy-warning/ — 警惕在线节点格式转换接口的凭据外泄：坚持本地解析器或自建转换服务
+- [桌面商店应用回环排查] https://2027jiediantuijian.mom/jiedian-wenzhang/uwp-loopback-exemption-windows-apps/ — 桌面应用商店程序启用节点后无法联网？本地回环豁免设置与网卡绑定排查
+- [浏览器DNS抢答节点旁路] https://2027jiediantuijian.mom/jiedian-wenzhang/chrome-edge-built-in-doh-bypass-fix/ — 现代浏览器启用安全 DNS 抢答引发节点规则旁路的原因与局部流量恢复策略
+- [WebRTC节点地址防范] https://2027jiediantuijian.mom/jiedian-wenzhang/webrtc-ip-leak-test-and-mitigation/ — 实时音视频通信协议暴露本机真实网络地址的风险检查与浏览器侧防范措施
+- [双栈协议分流绕过] https://2027jiediantuijian.mom/jiedian-wenzhang/ipv6-leakage-when-using-ipv4-nodes/ — 宽带接入端双栈开启而机场仅通单栈协议时产生的分流绕过排查流程
+- [入站流量域名嗅探] https://2027jiediantuijian.mom/jiedian-wenzhang/clash-meta-sniffer-domain-sniffing/ — 启用入站域名嗅探解决纯数字地址直连引起的跨境规则误判与漏流故障
+- [多订阅本地节点聚合] https://2027jiediantuijian.mom/jiedian-wenzhang/sub-store-local-node-aggregation/ — 把多家独立品牌订阅在本地聚合清洗：按地区、倍率与协议重构专属节点库
+- [苹果客户端账号隔离] https://2027jiediantuijian.mom/jiedian-wenzhang/ios-app-store-foreign-id-security/ — 获取苹果商店境外网络工具时的账号隔离习惯：严禁在主手机登录栏混用共享凭证
+- [开源工具校验防钓鱼] https://2027jiediantuijian.mom/jiedian-wenzhang/client-sha256-checksum-and-phishing-defense/ — 核验开源代理程序官方发行包摘要指纹，远离第三方二次打包夹带恶意模块版本
+- [旧版代理工具迁移] https://2027jiediantuijian.mom/jiedian-wenzhang/legacy-clash-cfw-retirement-migration/ — 停更旧版桌面客户端的规则迁移路线：平滑导入现有机场节点并保留策略习惯
+- [环球梯对比大佬云] https://2027jiediantuijian.mom/jiedian-wenzhang/huanqiuti-vs-dalaoyun-node-and-tier/ — 第1名环球梯与第2名大佬云节点及档位全对比：19元档与96元学生/活动年付实战抉择
+- [环球梯对比云界线] https://2027jiediantuijian.mom/jiedian-wenzhang/huanqiuti-vs-yunjixiexian-19-vs-22/ — 环球梯 19元轻享（110GB）vs 云界线 22元（150GB）：多花3元多40GB值不值得换
+- [榴莲云闪电鼠神行对比] https://2027jiediantuijian.mom/jiedian-wenzhang/shandianshu-vs-liulianyun-vs-shenxing/ — 第4至6名随机组内部横评：榴莲云、闪电鼠、神行加速 40元250-260GB档位深度比对
+- [极连云对比闪跃] https://2027jiediantuijian.mom/jiedian-wenzhang/jilianyun-99-vs-shanyue-8-entry-probe/ — 十元内低门槛试线之争：极连云 9.9元60GB 对决 闪跃 8元5GB 谁更适合首月验线
+- [光速云对比光年梯] https://2027jiediantuijian.mom/jiedian-wenzhang/guangsuyun-28-vs-guangnianti-34-200gb/ — 200GB 中端月付价格狙击：光速云 28元（200GB）与光年梯 34元（220GB）谁更省
+- [不限时备用包对比] https://2027jiediantuijian.mom/jiedian-wenzhang/huanqiuti-backup-39-vs-dalaoyun-99/ — 长期应急不限时包对决：环球备用包 39元30GB 与大佬云闲云 99元78GB 选谁更划算
+- [弹性总量对比按月年付] https://2027jiediantuijian.mom/jiedian-wenzhang/shanyue-134-warp-vs-96-annual-60gb/ — 134元全年 1TB 弹性总量 vs 96元每月限60GB年付：算清波动型用户的真实盈亏平衡点
+- [大容量买断包对比] https://2027jiediantuijian.mom/jiedian-wenzhang/lingdongyun-199-vs-muguang-219-vs-langwang/ — 150GB–180GB 大容买断包三强对比：灵动云 199元、暮光 219元与浪网 239元实盘剖析
+- [90元内年付对比] https://2027jiediantuijian.mom/jiedian-wenzhang/tiziyun-89-vs-sujie-90-vs-guangnianti-89/ — 九十元档年付月配三强细算：梯子云、速界与光年梯的年度总流量边界
+- [80GB月付年付对比] https://2027jiediantuijian.mom/jiedian-wenzhang/yinxingren-109-vs-langwang-119-80gb/ — 80GB/月高配年付较量：隐形人 109元与浪网 119元各自适合什么网络底盘
+- [超大流量月付对比] https://2027jiediantuijian.mom/jiedian-wenzhang/high-volume-monthly-500gb-to-1200gb/ — 重度月耗五百吉以上旗舰档比对：环球极客、榴莲王、飞V高端与闪电鼠雷霆
+- [无优惠码直购机场] https://2027jiediantuijian.mom/jiedian-wenzhang/no-coupon-transparent-brands-review/ — 无公开优惠码的 6 家透明直购机场核算：飞V、灵动云、梯子云、暮光加速、隐形人与浪网
+- [2027机场优惠码大全] https://2027jiediantuijian.mom/jiedian-wenzhang/coupon-codes-2027-valid-verification/ — 全站 14 家公开优惠口令核验台账：涵盖环球梯 HQ66 与闪电鼠 sds88 录入注意
+- [环球梯19元起点口径] https://2027jiediantuijian.mom/jiedian-wenzhang/huanqiuti-19-entry-tier-ssot-clarification/ — 历史低价误区澄清：为什么选购环球梯时不再参考早期停售方案，应以 19元轻享为起点
+- [现役20家与历史隔离] https://2027jiediantuijian.mom/jiedian-wenzhang/historical-23-vs-active-20-isolation/ — 为什么 2027节点推荐 严格将 5 家早期历史名单隔离出推荐榜：保护购前渠道可用性
+- [机场防跑路月付原则] https://2027jiediantuijian.mom/jiedian-wenzhang/monthly-first-anti-runaway-rule/ — 反跑路黄金法则：为什么哪怕年付折合单GB极低，新机场首月依然只买最低档月付
+- [虚假测速图识别] https://2027jiediantuijian.mom/jiedian-wenzhang/fake-speedtest-screenshot-identification/ — 教你一眼识破虚假跑分与“快乐表”测速图：真晚高峰体感与多线程并发假象的差异
+- [机场设备数与并发IP限制] https://2027jiediantuijian.mom/jiedian-wenzhang/unlimited-devices-vs-concurrent-ip-trap/ — 写着“不限设备数”为何还是被踢下线？分清同时在线设备数与并发来源 IP 封控线
+- [机场订阅防泄露指南] https://2027jiediantuijian.mom/jiedian-wenzhang/subscription-hijack-and-account-hygiene/ — 机场订阅链接防泄密与账号隔离习惯：绝不用常用主密码与工作核心邮箱注册代理账号
+- [机场官网打不开排查] https://2027jiediantuijian.mom/jiedian-wenzhang/when-airport-domain-is-unreachable/ — 遇到机场官网打不开或订阅更新报 Timeout 怎么办：从本地 DNS 劫持到备用导航排查
+- [免费机场隐私风险] https://2027jiediantuijian.mom/jiedian-wenzhang/free-airport-and-free-vpn-privacy-risk/ — 为什么免费机场与来历不明的免费 VPN 在流量嗅探与节点掺假上潜藏高风险
+- [VPN与机场节点区别] https://2027jiediantuijian.mom/jiedian-wenzhang/vpn-vs-proxy-airport-core-difference/ — 商业一键 VPN 客户端与订阅制专业节点机场的核心架构区别：协议可控性与分流自由度
+- [机场付费周期风控] https://2027jiediantuijian.mom/jiedian-wenzhang/annual-vs-quarterly-vs-monthly-risk-matrix/ — 2027 年机场付费周期风控矩阵：以多付出 15% 月付差价对冲长周期沉没成本值不值
+- [机场服务条款避坑] https://2027jiediantuijian.mom/jiedian-wenzhang/how-to-read-airport-refund-and-tos/ — 购买前 30 秒扫一遍服务条款（TOS）：审计规则、滥用判定与真实退款边界在哪
+- [学生百元内节点方案] https://2027jiediantuijian.mom/jiedian-wenzhang/student-budget-node-combo-under-100/ — 全年预算百元封顶学生党选型方案：环球学生年付 96元、速界 90元与极连云月付组合
+
+
+## 第四批 60 篇已刊载文章主关键词映射（#141–#200）
+- [日本IIJ与软银节点] https://2027jiediantuijian.mom/jiedian-wenzhang/japan-iij-vs-softbank-congestion-hours/ — 日本 IIJ 与 SoftBank 软银落地在晚八点后的吞吐衰减规律及替代选线
+- [香港节点精细拆组] https://2027jiediantuijian.mom/jiedian-wenzhang/hk-multi-node-load-split-for-office/ — 把香港节点池再拆成“香港高频低延迟”与“香港大流量”两组提升办公流畅度
+- [东南亚跨境电商节点] https://2027jiediantuijian.mom/jiedian-wenzhang/sg-node-for-southeast-asia-shopee-lazada/ — 东南亚跨境卖家专用新加坡与马来西亚节点稳定连线设置及多店铺隔离要点
+- [Claude节点选区指南] https://2027jiediantuijian.mom/jiedian-wenzhang/us-node-for-claude-and-anthropic-api/ — 面向 Anthropic Claude 与海外 AI 研发接口的北美/欧洲洁净落地挑区要点
+- [AI香港地区限制分流] https://2027jiediantuijian.mom/jiedian-wenzhang/hk-node-gemini-region-restriction-fix/ — 为什么挂香港节点调用部分 AI 模型会提示地区不支持，如何无缝规则转交美日新
+- [亚马逊欧洲站节点] https://2027jiediantuijian.mom/jiedian-wenzhang/europe-vat-and-amazon-eu-seller-nodes/ — 亚马逊欧洲站后台访问：英国、德国与法国节点按站点国别一对一固定原则
+- [南美节点选路分析] https://2027jiediantuijian.mom/jiedian-wenzhang/latam-and-south-america-route-latency/ — 巴西与智利等南美节点的跨境路径延时分析：为何经美东跳板往往快于绕欧
+- [中东迪拜节点] https://2027jiediantuijian.mom/jiedian-wenzhang/middle-east-dubai-node-niche-routing/ — 中东迪拜节点在特定跨境金融与国际物流查询中的区域路由特征
+- [亚太低抖动节点] https://2027jiediantuijian.mom/jiedian-wenzhang/korea-gaming-and-low-ping-asia-route/ — 韩国与日港节点在低丢包跨服联机辅助及语音通话中的抖动容忍边界
+- [港澳节点差异对比] https://2027jiediantuijian.mom/jiedian-wenzhang/macau-and-hk-cross-bay-node-diff/ — 澳门节点与香港节点在大湾区近端出境路径与服务解锁上的差异点
+- [节点时差错峰调度] https://2027jiediantuijian.mom/jiedian-wenzhang/timezone-peak-shift-smart-node-usage/ — 利用东西半球时差避开当地机房夜间拥堵：跨区并发负载错峰调度小技巧
+- [流媒体节点地区匹配] https://2027jiediantuijian.mom/jiedian-wenzhang/netflix-and-disney-region-catalog-map/ — 按主流影视库片源地区精准指派日、新、港、美、英节点规则的实操映射表
+- [流媒体账号节点稳定] https://2027jiediantuijian.mom/jiedian-wenzhang/spotify-and-youtube-premium-node-ip/ — 音视频会员账号订阅与跨区登录时的节点地区稳定性注意事项
+- [Xcode镜像节点加速] https://2027jiediantuijian.mom/jiedian-wenzhang/apple-developer-and-xcode-download-node/ — 苹果开发者拉取 Xcode 与大型模拟器镜像时的美西/新加坡高速节点指定法
+- [多地区节点降级顺序] https://2027jiediantuijian.mom/jiedian-wenzhang/multi-country-fallback-order-design/ — 按“港→新→日→美西”设计分级降级列表，降低跨区视频会议断连风险
+- [MTR节点路由排查] https://2027jiediantuijian.mom/jiedian-wenzhang/mtr-and-traceroute-reading-for-nodes/ — 学会看懂 MTR 路由追踪报告：区分中间跳丢包假象与真实末端节点拥塞
+- [节点抖动与视频通话] https://2027jiediantuijian.mom/jiedian-wenzhang/jitter-vs-average-ping-in-video-calls/ — 为什么均值延迟 60ms 的稳定节点比均值 30ms 但剧烈抖动的节点更适合跨国视频会议
+- [单线程节点下载速率] https://2027jiediantuijian.mom/jiedian-wenzhang/tcp-window-scaling-and-single-thread/ — 影响海外单线程文件下载速度的真凶：TCP 窗口缩放与跨洋 RTT 带宽延迟积（BDP）
+- [中转机共享与独享口] https://2027jiediantuijian.mom/jiedian-wenzhang/domestic-bgp-anycast-vs-dedicated-port/ — 国内中转机的共享多线 BGP 口与独享多入口分发策略稳定性分析
+- [高丢包节点传输对比] https://2027jiediantuijian.mom/jiedian-wenzhang/packet-loss-compensation-in-hysteria2/ — 在 Wi-Fi 信号较弱或高丢包链路下，QUIC 拥塞机制相比常规 TCP 节点为何表现不同
+- [宽带DNS污染与订阅] https://2027jiediantuijian.mom/jiedian-wenzhang/dns-hijacking-by-local-broadband/ — 排查本地宽带运营商 DNS 抢答或 NXDOMAIN 污染导致订阅域名无法拉取的解法
+- [uTLS指纹节点抗阻断] https://2027jiediantuijian.mom/jiedian-wenzhang/tls-fingerprint-utls-in-xray-mihomo/ — 客户端 uTLS 指纹模拟（Chrome/Safari）在减少传输握手异常重置中的配置建议
+- [ALPN协商兼容排错] https://2027jiediantuijian.mom/jiedian-wenzhang/alpn-h2-http11-compatibility-issues/ — 部分企业代理网关阻断 h2 协商时，如何核对客户端 ALPN 设置与备用协议切换
+- [443端口节点穿透] https://2027jiediantuijian.mom/jiedian-wenzhang/node-port-443-vs-high-ports-in-firewalls/ — 公司或酒店严格防火墙只放行 80/443 端口时，挑选 443 标准端口节点的存活优势
+- [测速单线程多线程区别] https://2027jiediantuijian.mom/jiedian-wenzhang/speedtest-multi-vs-single-connection/ — 读懂测速图背后的“单线程”与“16线程”模式：哪种才接近你日常刷网页与拉视频体验
+- [路由Bufferbloat与节点] https://2027jiediantuijian.mom/jiedian-wenzhang/bufferbloat-on-home-router-sqm-cake/ — 家庭路由器开启 SQM/CAKE 队列控制消除缓冲膨胀，抑制晚高峰机场节点排队延迟波动
+- [节点协议封装开销] https://2027jiediantuijian.mom/jiedian-wenzhang/wireguard-vs-vless-overhead-comparison/ — 轻量协议封装头开销对比：同样 100GB 真实传输下不同协议的额外消耗差异
+- [CGNAT对节点影响] https://2027jiediantuijian.mom/jiedian-wenzhang/ipv4-cgnat-carrier-grade-impact/ — 宽带被运营商分配到 CGNAT 大内网后，对点对点加速与节点并发连接的实际影响
+- [跨网互联与专线绕开] https://2027jiediantuijian.mom/jiedian-wenzhang/cross-isp-peering-bottleneck-china/ — 跨网互联瓶颈解析：为什么不走直连而依赖专线内网能显著绕开省际运营商互访慢
+- [个人节点质量追踪] https://2027jiediantuijian.mom/jiedian-wenzhang/building-personal-latency-log-habit/ — 如何用 5 分钟建立自己的本地节点周测日志，识别商家是否偷偷缩水专线品质
+- [苹果移动节点工具选型] https://2027jiediantuijian.mom/jiedian-wenzhang/surge-vs-stash-vs-shadowrocket-ios/ — 苹果移动生态节点托管工具选型维度：多订阅合并、按需规则与低功耗驻留权衡
+- [低内存路由节点精简] https://2027jiediantuijian.mom/jiedian-wenzhang/mihomo-memory-limit-for-openwrt-64mb/ — 老旧 64MB/128MB 内存硬路由跑 OpenClash 崩溃？精简节点数量与关闭 GeoIP 自动加载
+- [虚拟网卡节点提权排查] https://2027jiediantuijian.mom/jiedian-wenzhang/clash-verge-rev-system-service-mode/ — 桌面端虚拟网卡提权接管失效排查：修复终端命令绕过节点网关的权限配置要点
+- [移动多空间节点隔离] https://2027jiediantuijian.mom/jiedian-wenzhang/android-private-space-and-work-profile/ — 移动系统多空间隔离运行代理节点：工作软件与个人跨境通道互不干扰方案
+- [移动端节点快捷切换] https://2027jiediantuijian.mom/jiedian-wenzhang/ios-widget-and-shortcuts-node-switch/ — 移动端桌面捷径与快速切换组：一键在“办公专线”与“日常分流”间流转节点
+- [自定义路由直连白名单] https://2027jiediantuijian.mom/jiedian-wenzhang/v2rayn-routing-rules-custom-bypass/ — 自定义路由分流白名单编写范例：锁定单位内网绝对直连同时保障外网检索
+- [sing-box与组网共存] https://2027jiediantuijian.mom/jiedian-wenzhang/sing-box-tun-auto-route-linux/ — 虚拟网卡节点网关与私有内网 Mesh 组网工具共存路由排除规则
+- [受限网络443端口拉取] https://2027jiediantuijian.mom/jiedian-wenzhang/git-ssh-over-443-through-proxy-node/ — 受限办公网络阻断非常用端口时，如何改走 443 加密隧道完成海外代码仓库拉取
+- [本地代理转发远程终端] https://2027jiediantuijian.mom/jiedian-wenzhang/vscode-remote-ssh-via-socks5-node/ — 通过本地代理隧道转发远程服务器连接请求，提升跨洋运维终端敲击跟手度
+- [即时通讯本地端口设置] https://2027jiediantuijian.mom/jiedian-wenzhang/telegram-desktop-mtproto-vs-local-socks/ — 即时通讯软件配置本机代理端口：比公共免费转发更快更稳的参数设法
+- [浏览器代理扩展配合] https://2027jiediantuijian.mom/jiedian-wenzhang/browser-extension-switchyomega-coexist/ — 现代浏览器还需要配合 SwitchyOmega（或 ZeroOmega）做多配置文件情景分流吗
+- [切节点清DNS缓存] https://2027jiediantuijian.mom/jiedian-wenzhang/dns-cache-flush-after-node-change/ — 切换机场或节点地区后浏览器依然报错？清理系统、浏览器与客户端三层陈旧 DNS 缓存
+- [系统时间差与节点断连] https://2027jiediantuijian.mom/jiedian-wenzhang/ntp-time-sync-causes-vless-tls-fail/ — 电脑系统时间慢了 90 秒导致 VLESS/Trojan 节点全部超时无法连接？NTP 时钟同步排错
+- [杀毒软件拦截代理TLS] https://2027jiediantuijian.mom/jiedian-wenzhang/antivirus-ssl-scan-breaks-proxy-tls/ — 杀毒软件（如部分第三方安全套件）的 HTTPS 扫描功能劫持证书导致客户端握手失败排查
+- [机场配置本地防失联备份] https://2027jiediantuijian.mom/jiedian-wenzhang/offline-yaml-backup-for-airport-nodes/ — 重要节点订阅防失联备份法：定期在本地加密保存一份可用节点配置快照以防官网维护
+- [20元入门机场对比] https://2027jiediantuijian.mom/jiedian-wenzhang/multi-brand-19-25-entry-showdown/ — 20 元区间六大热门品牌入门月付横评：环球梯 19 元、光速云 18 元、大佬云 19.99 元等全透视
+- [300GB以上月付对比] https://2027jiediantuijian.mom/jiedian-wenzhang/brand-300gb-to-420gb-tier-comparison/ — 300GB 至 420GB 中高端月付全对比：环球进阶、大佬云凌云、榴莲云尊享与飞V进阶
+- [不限时包盈亏平衡点] https://2027jiediantuijian.mom/jiedian-wenzhang/onetime-package-cost-per-year-audit/ — 买不限时流量包真的永远比包月划算吗？算清“每年实际消耗低于 40GB”的临界线
+- [30元内双机场组合] https://2027jiediantuijian.mom/jiedian-wenzhang/dual-brand-under-30rmb-combo-plan/ — 每月总预算不超过 30 元的双机场防失联组合：极连云 9.9 元 + 环球梯 19 元互补搭配框架
+- [家庭多设备流量估算] https://2027jiediantuijian.mom/jiedian-wenzhang/family-router-4-devices-monthly-quota/ — 四口之家智能路由接入每月到底耗多少流量？按成员画像估算 250GB/600GB 选档模型
+- [短期出差节点方案] https://2027jiediantuijian.mom/jiedian-wenzhang/short-term-business-trip-node-pack/ — 7–15 天短期海外出差或参会如何挑机场：避开年付锁死、首选小额月付或 30GB 备用包
+- [机场套餐扩容时机] https://2027jiediantuijian.mom/jiedian-wenzhang/when-to-upgrade-from-100gb-to-300gb/ — 连续两个月在 25 号耗光 100GB 配额？先检查分流漏流，再决定是否加钱升 300GB 档位
+- [2027榜单固定排位解读] https://2027jiediantuijian.mom/jiedian-wenzhang/why-rank-1-to-3-fixed-matters-to-buyers/ — 解读本站前 3 名固定席位与第 7–9 名锁定逻辑：如何利用一致榜单消除反复选型疲劳
+- [机场贴牌分销风险识别] https://2027jiediantuijian.mom/jiedian-wenzhang/spotting-reseller-and-panel-clone-risks/ — 识别贴牌分销站与正版渠道：为什么要核对官网公告域、原始邀请参数及工单响应路径
+- [机场维护期故障判断] https://2027jiediantuijian.mom/jiedian-wenzhang/airport-maintenance-window-behavior/ — 一线专线机场遇到上游机房割接维护时的典型表现与正常等待恢复窗口常识
+- [更换机场平滑迁移] https://2027jiediantuijian.mom/jiedian-wenzhang/migration-checklist-when-switching-brands/ — 更换主力机场迁移清单：删除旧订阅缓存、更新分流规则策略名与清理残留路由表
+- [机场优惠码未生效排查] https://2027jiediantuijian.mom/jiedian-wenzhang/how-to-verify-coupon-savings-at-checkout/ — 输入优惠码（如 HQ66 / sds88 / dly88）后未立刻减价？核验周期限制、大小写与首单规则
+- [评测披露与口径指南] https://2027jiediantuijian.mom/jiedian-wenzhang/understanding-2027-node-audit-disclosure/ — 阅读评测报告前先看这一页：我们如何界定商业推广关系、参考价格口径与未实测边界
+- [2027节点采购清单] https://2027jiediantuijian.mom/jiedian-wenzhang/building-2027-personal-node-procurement-plan/ — 2027 年度个人与小型团队节点采购清单：预算分配、协议备份与安全更新闭环
+- [20家机场选型总览] https://2027jiediantuijian.mom/jiedian-wenzhang/yearly-review-of-20-core-airports-matrix/ — 20 家现役核心机场全景选型终极索引：按预算、流量周期、协议栈与固定梯队快速落位

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="免责声明与隐私保护政策 — 2027节点推荐"
+  description="说明 2027节点推荐 在静态浏览器离线运算、无追踪 Cookie、外链安全提示与第三方合规使用方面的核心声明。"
+  canonicalPath="/mianze-yinsi/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '免责与隐私', href: '/mianze-yinsi/' },
+  ]}
+>
+  <section class="jd27-wrap jd27-section jd27-prose">
+    <span class="jd27-badge jd27-badge-muted">法律边界 · 静态隐私安全</span>
+    <h1 class="jd27-h1">免责声明与零追踪隐私条款</h1>
+
+    <div class="jd27-card" style="margin-bottom: 1.25rem;">
+      <h2 class="jd27-h2">一、信息参考属性与合规使用提示</h2>
+      <p>
+        {SITE.name}（规范域：{SITE.url}）刊载的所有跨境网络架构解析、协议兼容指导、品牌规格档案及套餐对比矩阵，均属于技术科普与消费参考范畴，不构成对任何第三方商业服务的运营背书、履约担保或购买强制引导。任何跨区域网络工具的使用均应遵守所在地适用的法律法规与相应平台的服务约定，读者在前往外站下单前应自行审慎查阅各商家的服务条款与退款约定。
+      </p>
+    </div>
+
+    <div class="jd27-card" style="margin-bottom: 1.25rem;">
+      <h2 class="jd27-h2">二、零账号、零表单采集与纯本地浏览器运算承诺</h2>
+      <p>
+        本平台全站采取静态编译输出，不设立任何注册登录表单、不采集访客的手机号码、电子邮箱、支付流水或设备身份标识。站内搭载的品牌 1v1 并排比对界面、单 GB 损耗精算面板以及基于 WebAssembly 驱动的全文检索组件，所有脚本计算均直接发生于您本机的浏览器沙箱环境中，不会将查询关键词或预算数值上传到第三方分析接口。
+      </p>
+    </div>
+
+    <div class="jd27-card">
+      <h2 class="jd27-h2">三、安全响应策略与第三方跳转说明</h2>
+      <p>
+        全站生产环境配置了严格的内容安全策略（CSP）及防页面嵌套头信息，并完全剔除第三方广告追踪弹窗与外源字体加载请求，以降低访客浏览期间的指纹暴露。点击外站推广跳转后进入的第三方服务网站各自拥有独立的隐私条款与账户风控策略，与本站无直接控制或隶属关系，建议注册境外服务时坚持账号密码独立隔离习惯。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

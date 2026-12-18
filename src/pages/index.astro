@@ -1,0 +1,472 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopologyDiagram from '../components/TopologyDiagram.astro';
+import DisclosureNote from '../components/DisclosureNote.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import { CLUSTERS, SITE } from '../data/site';
+import { PUBLISHED_ARTICLES } from '../lib/articles';
+import {
+  ARTICLES_PLAN,
+  BRANDS,
+  HOME_FAQS,
+  HUANQIUTI_SSOT,
+  calcEffectiveGbPrice,
+  formatBillingType,
+  formatResetPolicy,
+  getRankBadgeText,
+} from '../lib/ssot';
+
+const huanqiuti = BRANDS[0];
+const topTwoThree = BRANDS.slice(1, 3);
+const totalFaqs =
+  HOME_FAQS.length +
+  BRANDS.reduce((sum, b) => sum + b.faqs.length, 0) +
+  PUBLISHED_ARTICLES.reduce((sum, a) => sum + a.faqs.length, 0);
+const featuredArticles = [
+  PUBLISHED_ARTICLES[0],
+  PUBLISHED_ARTICLES[10],
+  PUBLISHED_ARTICLES[31],
+  PUBLISHED_ARTICLES[44],
+  PUBLISHED_ARTICLES[84],
+  PUBLISHED_ARTICLES[139],
+  PUBLISHED_ARTICLES[143],
+  PUBLISHED_ARTICLES[188],
+  PUBLISHED_ARTICLES[199],
+].filter(Boolean);
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  '@id': `${SITE.url}/#faq`,
+  mainEntity: HOME_FAQS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
+
+const listJsonLd = {
+  '@type': 'ItemList',
+  '@id': `${SITE.url}/#top20-list`,
+  name: '2027节点推荐核心机场排行榜',
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: b.name,
+    url: `${SITE.url}/jichang-minglu/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="2027节点推荐：机场推荐排行榜、节点线路拓扑与20家核心档案台"
+  description="2027节点推荐聚焦机场品牌推荐、20家现役锁定排行榜、第1名环球梯10档现售 SSOT、闪电鼠最新入口与 IEPL/IPLC 节点拓扑选型，助力精准决策。"
+  canonicalPath="/"
+  extraJsonLd={[listJsonLd, faqJsonLd]}
+>
+  <!-- 1. 非对称制图分屏首屏 (Cartographic Split-Atlas Hero) -->
+  <section class="jd27-wrap jd27-hero-split" aria-labelledby="home-h1">
+    <div>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+        <span class="jd27-badge jd27-badge-copper">2027 节点选型基准</span>
+        <span class="jd27-badge jd27-badge-teal">第 1 名环球梯固定领衔 · 20 家实盘档案</span>
+      </div>
+
+      <h1 id="home-h1" class="jd27-h1">
+        2027节点推荐：以专线拓扑与实盘口径，理清 20 家核心机场选型边界
+      </h1>
+
+      <div class="jd27-answer-box">
+        <p style="margin: 0; font-size: 0.96rem;">
+          <strong>核心定位直答：</strong>面向跨境办公、学术检索与客户端工程调优人群，本站点集中整理 20 家在营服务商的物理专线参数、协议支持及 78 档参考资费目录。序列中 <strong>#1 环球梯</strong>、<strong>#2 大佬云</strong>、<strong>#3 云界线</strong>与 #7–#9 席位属于固定商业配置位；#4–#6 及 #10–#20 两个区间群组在建站初始化即完成锁存，跨页与多次载入均保持一致序位。
+        </p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1rem;">
+        <a href="/jichang-bangdan/" class="jd27-btn jd27-btn-primary">浏览 20 家完整榜单</a>
+        <a href="/huanqiuti-zhuanqu/" class="jd27-btn jd27-btn-teal">查看 #1 环球梯 10 档 SSOT</a>
+        <a href="/duizhao-tai/" class="jd27-btn jd27-btn-outline">1v1 横向比较</a>
+      </div>
+      <DisclosureNote />
+
+      <div style="margin-top: 1.1rem; display: flex; flex-wrap: wrap; gap: 0.45rem;">
+        <a href="/jiedian-zhuanti/diyu-jiedian/" class="jd27-badge jd27-badge-muted">港/日/新/美节点拓扑 →</a>
+        <a href="/jiedian-zhuanti/xianlu-jiagou/" class="jd27-badge jd27-badge-muted">IEPL / IPLC / BGP 差异 →</a>
+        <a href="/jiedian-zhuanti/xieyi-kehuduan/" class="jd27-badge jd27-badge-muted">VLESS & Trojan 调度 →</a>
+        <a href="/suanjia-gongju/" class="jd27-badge jd27-badge-muted">单 GB 成本算价器 →</a>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      <TopologyDiagram />
+
+      <!-- 第 1 名环球梯旗舰卡片 -->
+      <div class="jd27-card" style="border-left: 5px solid var(--jd27-copper);">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; flex-wrap: wrap;">
+          <div>
+            <span class="jd27-badge jd27-badge-copper">NO.1 核心主推品牌</span>
+            <h2 class="jd27-h3" style="margin-top: 0.35rem; margin-bottom: 0.15rem;">
+              {huanqiuti.name}（{huanqiuti.lineType}）
+            </h2>
+          </div>
+          <button
+            type="button"
+            class="jd27-copy-btn"
+            data-copy-text={HUANQIUTI_SSOT.couponCode}
+            aria-label="复制环球梯优惠码 HQ66"
+          >
+            复制优惠码: {HUANQIUTI_SSOT.couponCode}
+          </button>
+        </div>
+
+        <p style="margin: 0.5rem 0; font-size: 0.88rem; color: var(--jd27-ink-2);">
+          按月体验门槛 <strong>¥{HUANQIUTI_SSOT.lowestMonthlyPriceCny}（{HUANQIUTI_SSOT.lowestMonthlyTrafficGb}GB/月）</strong> · 校园年缴 <strong>¥{HUANQIUTI_SSOT.studentAnnualPriceCny}（{HUANQIUTI_SSOT.studentMonthlyQuotaGb}GB/月）</strong> · 另备四档无到期买断池。
+        </p>
+
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+          <a
+            href={HUANQIUTI_SSOT.affiliateUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            class="jd27-btn jd27-btn-primary"
+            style="min-height: 40px; padding: 0.35rem 0.9rem; font-size: 0.875rem;"
+          >
+            直达环球梯官方通道
+          </a>
+          <a href="/jichang-minglu/huanqiuti/" class="jd27-btn jd27-btn-outline" style="min-height: 40px; padding: 0.35rem 0.85rem; font-size: 0.875rem;">
+            品牌档案与 10 问 FAQ
+          </a>
+        </div>
+        <DisclosureNote compact />
+      </div>
+
+      <!-- 第 2、3 名固定梯队快览 -->
+      <div class="jd27-grid-2">
+        {topTwoThree.map((b) => (
+          <div class="jd27-card" style="padding: 0.95rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.35rem;">
+              <strong style="font-size: 0.95rem;">#{b.rank} {b.name}</strong>
+              <span class="jd27-mono" style="font-size: 0.78rem; color: var(--jd27-copper); font-weight: 700;">
+                ¥{b.minPriceCny}起
+              </span>
+            </div>
+            <p style="margin: 0.3rem 0 0.55rem; font-size: 0.8rem; color: var(--jd27-ink-2);">
+              {b.lineType} · {b.protocols.join('/')} · 券码 {b.couponCode}
+            </p>
+            <a href={`/jichang-minglu/${b.slug}/`} style="font-size: 0.82rem; font-weight: 600;">
+              查看完整档案 →
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 20 家核心机场锁定排行榜（支持条件筛选、严禁打乱固排顺位） -->
+  <section class="jd27-section" style="background: var(--jd27-canvas-alt); border-top: 1px solid var(--jd27-border); border-bottom: 1px solid var(--jd27-border);" aria-labelledby="leaderboard-heading">
+    <div class="jd27-wrap">
+      <div class="jd27-section-head">
+        <div>
+          <h2 id="leaderboard-heading" class="jd27-h2">2027 节点推荐 · 20 家现役机场锁定排行榜</h2>
+          <p style="margin: 0; font-size: 0.9rem; color: var(--jd27-ink-2);">
+            全站统一由持久化排名锁驱动；支持按线路或计费模式筛选，筛选过程不改变任何品牌顺位。
+          </p>
+        </div>
+        <a href="/jichang-bangdan/" class="jd27-btn jd27-btn-outline">展开排行榜详解页</a>
+      </div>
+
+      <div class="jd27-filter-bar" role="group" aria-label="排行榜条件筛选">
+        <button type="button" class="jd27-filter-btn is-active" data-rank-filter="all">全部 20 家</button>
+        <button type="button" class="jd27-filter-btn" data-rank-filter="fixed">固定梯队 (#1–3 / #7–9)</button>
+        <button type="button" class="jd27-filter-btn" data-rank-filter="trojan">含 Trojan 双协议</button>
+        <button type="button" class="jd27-filter-btn" data-rank-filter="bgp">含 BGP 多线架构</button>
+        <button type="button" class="jd27-filter-btn" data-rank-filter="onetime">支持无到期买断池</button>
+      </div>
+
+      <div class="jd27-table-scroll">
+        <table class="jd27-table">
+          <thead>
+            <tr>
+              <th>排位</th>
+              <th>品牌与属性</th>
+              <th>线路 / 协议</th>
+              <th>最低参考起步</th>
+              <th>优惠口令</th>
+              <th>档案与官方通道</th>
+            </tr>
+          </thead>
+          <tbody>
+            {BRANDS.map((b) => {
+              const tags = ['all'];
+              if (b.rankRule.startsWith('fixed_')) tags.push('fixed');
+              if (b.protocols.includes('Trojan')) tags.push('trojan');
+              if (b.lineType.includes('BGP')) tags.push('bgp');
+              if (b.plans.some((p) => p.billingType === 'onetime')) tags.push('onetime');
+              return (
+                <tr data-brand-row data-filter-tags={tags.join(',')}>
+                  <td>
+                    <span class="jd27-badge jd27-badge-copper jd27-mono">#{b.rank}</span>
+                  </td>
+                  <td>
+                    <a href={`/jichang-minglu/${b.slug}/`} style="font-weight: 700; font-size: 0.95rem; color: var(--jd27-ink);">
+                      {b.name}
+                    </a>
+                    <div style="font-size: 0.75rem; color: var(--jd27-ink-muted);">{getRankBadgeText(b.rankRule)}</div>
+                  </td>
+                  <td>
+                    <div style="font-size: 0.85rem; font-weight: 600;">{b.lineType}</div>
+                    <div class="jd27-mono" style="font-size: 0.75rem; color: var(--jd27-teal);">{b.protocols.join(' + ')}</div>
+                  </td>
+                  <td class="jd27-mono">
+                    <strong>¥{b.minPriceCny}</strong>
+                    <div style="font-size: 0.74rem; color: var(--jd27-ink-muted);">{b.plans.length} 档参考</div>
+                  </td>
+                  <td>
+                    {b.couponCode ? (
+                      <button
+                        type="button"
+                        class="jd27-copy-btn"
+                        data-copy-text={b.couponCode}
+                        aria-label={`复制${b.name}优惠码 ${b.couponCode}`}
+                      >
+                        {b.couponCode}
+                      </button>
+                    ) : (
+                      <span style="font-size: 0.78rem; color: var(--jd27-ink-muted);">无码直购</span>
+                    )}
+                  </td>
+                  <td>
+                    <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                      <a href={`/jichang-minglu/${b.slug}/`} class="jd27-btn jd27-btn-outline" style="min-height: 36px; padding: 0.2rem 0.6rem; font-size: 0.8rem;">
+                        品牌档案
+                      </a>
+                      <a
+                        href={b.affiliateUrl}
+                        target="_blank"
+                        rel="nofollow sponsored noopener noreferrer"
+                        class="jd27-btn jd27-btn-primary"
+                        style="min-height: 36px; padding: 0.2rem 0.65rem; font-size: 0.8rem;"
+                      >
+                        官方入口
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <DisclosureNote />
+    </div>
+  </section>
+
+  <!-- 3. 环球梯第 1 名全系 10 档 SSOT 矩阵 -->
+  <section class="jd27-wrap jd27-section" aria-labelledby="hq-ssot-heading">
+    <div class="jd27-section-head">
+      <div>
+        <span class="jd27-badge jd27-badge-copper">榜首常驻席 · 统一资费台账读取</span>
+        <h2 id="hq-ssot-heading" class="jd27-h2" style="margin-top: 0.4rem;">环球梯现售十档阶梯明细与单位流量折算</h2>
+      </div>
+      <a href="/huanqiuti-zhuanqu/" class="jd27-btn jd27-btn-teal">进入环球梯专属专刊 →</a>
+    </div>
+
+    <div class="jd27-table-scroll">
+      <table class="jd27-table">
+        <thead>
+          <tr>
+            <th>档位名</th>
+            <th>周期属性</th>
+            <th>参考标价</th>
+            <th>流量额</th>
+            <th>单吉折算</th>
+            <th>清零约定</th>
+          </tr>
+        </thead>
+        <tbody>
+          {HUANQIUTI_SSOT.plans.map((p) => (
+            <tr>
+              <td><strong>{p.name}</strong></td>
+              <td>{formatBillingType(p.billingType)}</td>
+              <td class="jd27-mono"><strong>¥{p.priceCny}</strong></td>
+              <td class="jd27-mono">{p.trafficGb} GB</td>
+              <td class="jd27-mono" style="color: var(--jd27-teal);">{calcEffectiveGbPrice(p)}</td>
+              <td style="font-size: 0.83rem; color: var(--jd27-ink-2);">{formatResetPolicy(p)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 4. 跨境节点四维工程评估框（独立原创工程方法论增量） -->
+  <section class="jd27-section" style="background: var(--jd27-canvas-alt); border-top: 1px solid var(--jd27-border); border-bottom: 1px solid var(--jd27-border);" aria-labelledby="eval-matrix-heading">
+    <div class="jd27-wrap">
+      <div class="jd27-section-head">
+        <div>
+          <span class="jd27-badge jd27-badge-teal">原创选型方法论 · 拒绝虚构测速数字</span>
+          <h2 id="eval-matrix-heading" class="jd27-h2" style="margin-top: 0.4rem;">跨境节点四维工程评估框：读懂物理拓扑与账单边界</h2>
+        </div>
+        <a href="/fangfa-yanzheng/" class="jd27-btn jd27-btn-outline">查阅声明与方法论</a>
+      </div>
+
+      <div class="jd27-grid-2">
+        <article class="jd27-card">
+          <span class="jd27-badge jd27-badge-copper jd27-mono">维度 01 · 地理跳数与海缆距离</span>
+          <h3 class="jd27-h3" style="margin-top: 0.55rem;">光传播折射率决定跨境往返下限</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--jd27-ink-2);">
+            单模石英光纤中光信号传播速率约为每毫秒两百公里，物理距离构成延迟不可逾越的硬门槛。华南地区直连深港陆缆、华东对接沪日海底光缆与经由南海延伸至新加坡及跨太平洋登陆圣何塞，先天往返耗时逐级拉开。评估近端互动任务与跨洋人工智能接口时，必须将地理绕行路径纳入第一轮过滤。
+          </p>
+        </article>
+
+        <article class="jd27-card">
+          <span class="jd27-badge jd27-badge-teal jd27-mono">维度 02 · 境内第一跳与承载通道</span>
+          <h3 class="jd27-h3" style="margin-top: 0.55rem;">区分入口调度与二层跨境传输</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--jd27-ink-2);">
+            同样的境外机房落地标签，前端若经过民用公网国际出口，晚间高并发期间丢包与抖动方差往往显著升高；采用二层以太网专用通道（IEPL）或传统跨境私有回路（IPLC）可绕开公网拥挤路段，而边界多线入口（BGP）则擅长平滑电信、联通与移动跨省互通的接入瓶颈。
+          </p>
+        </article>
+
+        <article class="jd27-card">
+          <span class="jd27-badge jd27-badge-teal jd27-mono">维度 03 · 传输协议栈与分流隔离</span>
+          <h3 class="jd27-h3" style="margin-top: 0.55rem;">以静态选路护航敏感会话连续性</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--jd27-ink-2);">
+            在全站纳管的二十家现役厂牌中，绝大多数仅下发轻量无冗余流（VLESS），极连云、灵动云与浪网同步提供经典握手备选（Trojan）以照顾老式固件或受限企业网关。开启桌面代理后，切忌将人工智能开发域名归入高频自动切换组，应借助手动选路隔离锁定单一出口地域与解析链条。
+          </p>
+        </article>
+
+        <article class="jd27-card">
+          <span class="jd27-badge jd27-badge-copper jd27-mono">维度 04 · 周期结构与倍率净损耗</span>
+          <h3 class="jd27-h3" style="margin-top: 0.55rem;">防高倍率蚀空与异构双线冗余原则</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--jd27-ink-2);">
+            账面所购额度在部分高倍率流媒体解锁或冷门地区节点上会按乘法放大扣费，实际可搬运的有效字节数必须同步除以平均倍率核查。日常建议秉持首月低价试水逻辑，再依据用途弹性搭配月度主力线与另一家路由架构相异的无到期备用池，消除单点断缆对工作流的冲击。
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 四大原创节点专题矩阵 (2x2 Bento) -->
+  <section class="jd27-wrap jd27-section" aria-labelledby="clusters-heading">
+    <div class="jd27-section-head">
+      <div>
+        <h2 id="clusters-heading" class="jd27-h2">四大节点专题与深度研究集群</h2>
+        <p style="margin: 0; font-size: 0.9rem; color: var(--jd27-ink-2);">
+          围绕跨境地域分布、专用中转链路、终端分流工程与实盘消费决策建立站内垂直知识图谱。
+        </p>
+      </div>
+      <a href="/jiedian-zhuanti/" class="jd27-btn jd27-btn-outline">专题总览</a>
+    </div>
+
+    <div class="jd27-grid-2">
+      {CLUSTERS.map((c) => {
+        const count = ARTICLES_PLAN.plans.filter((p) => p.cluster === c.slug).length;
+        return (
+          <article class="jd27-card">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+              <span class="jd27-badge jd27-badge-teal jd27-mono">{c.code}</span>
+              <span class="jd27-mono" style="font-size: 0.78rem; color: var(--jd27-ink-muted);">专题篇目 {count} 篇</span>
+            </div>
+            <h3 class="jd27-h3" style="margin-top: 0.65rem;">
+              <a href={`/jiedian-zhuanti/${c.slug}/`} style="color: var(--jd27-ink);">{c.name}</a>
+            </h3>
+            <p style="margin: 0.35rem 0 0.75rem; font-size: 0.88rem; color: var(--jd27-ink-2);">{c.shortDesc}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.85rem;">
+              {c.focusAngles.map((a) => (
+                <span class="jd27-badge jd27-badge-muted">{a}</span>
+              ))}
+            </div>
+            <a href={`/jiedian-zhuanti/${c.slug}/`} style="font-weight: 700; font-size: 0.875rem;">
+              进入专题首页 →
+            </a>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- 6. 四辑内容版图与决策工具入口 -->
+  <section class="jd27-wrap jd27-section" aria-labelledby="roadmap-heading">
+    <div class="jd27-grid-2">
+      <div class="jd27-card">
+        <span class="jd27-badge jd27-badge-copper">四辑 200 篇节点知识体系</span>
+        <h2 id="roadmap-heading" class="jd27-h2" style="margin-top: 0.5rem;">系统化节点研究文库与分辑出版进度</h2>
+        <p style="margin: 0 0 0.85rem; font-size: 0.89rem; color: var(--jd27-ink-2);">
+          全站研究文库合计立项 <strong>{ARTICLES_PLAN.totalPlanned} 篇</strong>（当前已正式刊载 <strong>{ARTICLES_PLAN.totalPublished} 篇</strong>），选题涵盖 20 家现役厂牌拆解、亚欧美地域落地、底层专线比较与终端防泄漏实务，每篇均独立配置多维技术表格与十则专向问答。
+        </p>
+        <div class="jd27-grid-2" style="gap: 0.6rem; margin-bottom: 0.9rem;">
+          <div style="padding: 0.6rem; background: var(--jd27-canvas); border-radius: 6px;">
+            <div class="jd27-mono" style="font-size: 0.78rem; color: var(--jd27-teal);">第一辑（核心精研）</div>
+            <strong>20 篇专题 + 200 问</strong>
+          </div>
+          <div style="padding: 0.6rem; background: var(--jd27-canvas); border-radius: 6px;">
+            <div class="jd27-mono" style="font-size: 0.78rem; color: var(--jd27-teal);">第二辑（梯队补全）</div>
+            <strong>20 篇专题 + 200 问</strong>
+          </div>
+          <div style="padding: 0.6rem; background: var(--jd27-canvas); border-radius: 6px;">
+            <div class="jd27-mono" style="font-size: 0.78rem; color: var(--jd27-teal);">第三辑（深度扩展）</div>
+            <strong>100 篇专题 + 1,000 问</strong>
+          </div>
+          <div style="padding: 0.6rem; background: var(--jd27-canvas); border-radius: 6px;">
+            <div class="jd27-mono" style="font-size: 0.78rem; color: var(--jd27-teal);">第四辑（长尾排障）</div>
+            <strong>60 篇专题 + 600 问</strong>
+          </div>
+        </div>
+        <a href="/jiedian-wenzhang/" class="jd27-btn jd27-btn-outline">查阅 200 篇节点文库总目</a>
+      </div>
+
+      <div class="jd27-card">
+        <span class="jd27-badge jd27-badge-teal">实用消费决策工具</span>
+        <h2 class="jd27-h2" style="margin-top: 0.5rem;">流量成本算价、同档对照与站内检索台</h2>
+        <p style="margin: 0 0 0.85rem; font-size: 0.89rem; color: var(--jd27-ink-2);">
+          在下单前先利用下列交互式工程小工具，对照计费清空周期、加权扣费倍率以及任选两家厂商的核心规格差异：
+        </p>
+        <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+          <a href="/suanjia-gongju/" class="jd27-btn jd27-btn-teal" style="justify-content: space-between;">
+            <span>流量倍率与单位吉字节算价台</span>
+            <span>→</span>
+          </a>
+          <a href="/duizhao-tai/" class="jd27-btn jd27-btn-outline" style="justify-content: space-between;">
+            <span>二十强机场 1v1 规格并排比较</span>
+            <span>→</span>
+          </a>
+          <a href="/wenda-ku/" class="jd27-btn jd27-btn-outline" style="justify-content: space-between;">
+            <span>全站 {totalFaqs} 条选型问答百科索引</span>
+            <span>→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 1.5rem;">
+      <div class="jd27-section-head">
+        <div>
+          <span class="jd27-badge jd27-badge-teal">全四辑 200 篇已正式完结刊载</span>
+          <h2 class="jd27-h2" style="margin-top: 0.35rem;">已刊载 {PUBLISHED_ARTICLES.length} 篇节点研究精选直达</h2>
+        </div>
+        <a href="/jiedian-wenzhang/" class="jd27-btn jd27-btn-outline">浏览全部 {PUBLISHED_ARTICLES.length} 篇已发文章 →</a>
+      </div>
+      <div class="jd27-grid-3">
+        {featuredArticles.map((art) => (
+          <article class="jd27-card">
+            <span class="jd27-badge jd27-badge-muted jd27-mono">#{String(art.id).padStart(3, '0')} · {art.primaryKeyword}</span>
+            <h3 class="jd27-h3" style="margin-top: 0.5rem;">
+              <a href={art.targetUrl} style="color: var(--jd27-ink);">{art.title}</a>
+            </h3>
+            <p style="margin: 0.35rem 0 0.6rem; font-size: 0.83rem; color: var(--jd27-ink-2);">{art.metaDescription}</p>
+            <a href={art.targetUrl} style="font-weight: 700; font-size: 0.84rem;">阅读全文与十则问答 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. 首页精选 10 条独立 FAQ -->
+  <div class="jd27-wrap">
+    <FaqBlock items={HOME_FAQS} heading="2027节点推荐 · 核心选型问答（10 条）" id="home-faq" />
+  </div>
+</BaseLayout>

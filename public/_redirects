@@ -1,0 +1,7 @@
+# Canonical & Legacy Path Redirects (managed locally, deployed on Cloudflare Pages)
+/search /chaxun/ 301
+/search/ /chaxun/ 301
+/rankings /jichang-bangdan/ 301
+/rankings/ /jichang-bangdan/ 301
+/faq /wenda-ku/ 301
+/faq/ /wenda-ku/ 301

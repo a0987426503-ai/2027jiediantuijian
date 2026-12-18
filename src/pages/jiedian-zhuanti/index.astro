@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CLUSTERS } from '../../data/site';
+import { ARTICLES_PLAN } from '../../lib/ssot';
+import { PUBLISHED_ARTICLES, PUBLISHED_SLUG_SET, getPublishedArticlesByCluster } from '../../lib/articles';
+---
+
+<BaseLayout
+  title="四大节点专题中心：地域拓扑、专线架构、协议调度与避坑指南 — 2027节点推荐"
+  description="2027节点推荐四大原创垂直专题体系总览：覆盖港日新美欧节点拓扑、IEPL/IPLC/BGP 专线原理、VLESS/Trojan 客户端调度与 20 家机场选型避坑。"
+  canonicalPath="/jiedian-zhuanti/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '节点与线路', href: '/jiedian-zhuanti/' },
+  ]}
+>
+  <section class="jd27-wrap jd27-section">
+    <span class="jd27-badge jd27-badge-teal">四大原创垂直内容支柱</span>
+    <h1 class="jd27-h1">节点与线路专题集群：构建清晰、可核验的跨境网络决策树</h1>
+    <p style="max-width: 780px; color: var(--jd27-ink-2);">
+      全站 {ARTICLES_PLAN.totalPlanned} 篇研究内容严格分属下列四大独立节点主题支柱（全四辑共 {PUBLISHED_ARTICLES.length} 篇深度专题均已刊载上线），从物理地理、跨境链路、协议客户端到实盘品牌套餐实现双向内链闭环。
+    </p>
+
+    <div class="jd27-grid-2" style="margin-top: 1.5rem;">
+      {CLUSTERS.map((c) => {
+        const items = ARTICLES_PLAN.plans.filter((p) => p.cluster === c.slug);
+        const publishedCount = getPublishedArticlesByCluster(c.slug).length;
+        return (
+          <article class="jd27-card">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <span class="jd27-badge jd27-badge-teal jd27-mono">{c.code}</span>
+              <span class="jd27-mono" style="font-size: 0.8rem; color: var(--jd27-copper); font-weight: 700;">
+                已刊载 {publishedCount} 篇 / 规划 {items.length} 篇
+              </span>
+            </div>
+            <h2 class="jd27-h2" style="margin-top: 0.65rem;">
+              <a href={`/jiedian-zhuanti/${c.slug}/`} style="color: var(--jd27-ink);">{c.name}</a>
+            </h2>
+            <p style="font-size: 0.9rem; color: var(--jd27-ink-2);">{c.shortDesc}</p>
+            <p style="font-size: 0.84rem; color: var(--jd27-ink-muted); margin-bottom: 0.75rem;">
+              <strong>目标决策意图：</strong>{c.targetIntent}
+            </p>
+            <ul style="margin: 0 0 1rem; padding-left: 1.2rem; font-size: 0.85rem; color: var(--jd27-ink-2);">
+              {items.slice(0, 4).map((p) => {
+                const sLabel =
+                  p.batch === 'TASK 02-01'
+                    ? '第一辑 · 已刊载'
+                    : p.batch === 'TASK 02-02'
+                      ? '第二辑 · 已刊载'
+                      : p.batch === 'TASK 02-03'
+                        ? '第三辑 · 已刊载'
+                        : '第四辑 · 已刊载';
+                return (
+                  <li>
+                    {PUBLISHED_SLUG_SET.has(p.slug) ? (
+                      <a href={p.targetUrl} style="font-weight: 600;">{p.title}（已刊载）</a>
+                    ) : (
+                      <span>{p.title}（{sLabel}）</span>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+            <a href={`/jiedian-zhuanti/${c.slug}/`} class="jd27-btn jd27-btn-teal">进入 {c.code} 专题</a>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

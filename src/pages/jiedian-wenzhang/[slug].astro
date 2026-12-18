@@ -1,0 +1,405 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DisclosureNote from '../../components/DisclosureNote.astro';
+import FaqBlock from '../../components/FaqBlock.astro';
+import { CLUSTERS, SITE } from '../../data/site';
+import {
+  PUBLISHED_ARTICLES,
+  getAdjacentArticles,
+  getPublishedArticlesByCluster,
+  type PublishedArticle,
+} from '../../lib/articles';
+import {
+  calcEffectiveGbPrice,
+  formatBillingType,
+  formatResetPolicy,
+  getBrandBySlug,
+  getRankBadgeText,
+  type BrandRecord,
+} from '../../lib/ssot';
+
+export function getStaticPaths() {
+  return PUBLISHED_ARTICLES.map((article) => ({
+    params: { slug: article.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: PublishedArticle;
+}
+
+const { article } = Astro.props;
+const clusterMeta = CLUSTERS.find((c) => c.slug === article.cluster);
+const featuredBrand = article.showBrandPlansSlug ? getBrandBySlug(article.showBrandPlansSlug) : undefined;
+const relatedBrands = article.relatedBrandSlugs
+  .map((s) => getBrandBySlug(s))
+  .filter((b): b is BrandRecord => Boolean(b));
+const { prev, next } = getAdjacentArticles(article.id);
+const clusterPeers = getPublishedArticlesByCluster(article.cluster)
+  .filter((a) => a.id !== article.id)
+  .slice(0, 3);
+
+const articleJsonLd = {
+  '@type': 'Article',
+  '@id': `${SITE.url}${article.targetUrl}#article`,
+  headline: article.title,
+  description: article.metaDescription,
+  keywords: article.primaryKeyword,
+  articleSection: article.pillar,
+  inLanguage: 'zh-CN',
+  datePublished: `${article.publishedAt}T00:00:00+08:00`,
+  dateModified: `${article.updatedAt}T00:00:00+08:00`,
+  mainEntityOfPage: `${SITE.url}${article.targetUrl}`,
+  author: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: `${SITE.url}/guanyu-women/`,
+  },
+  publisher: {
+    '@id': `${SITE.url}/#organization`,
+  },
+};
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  '@id': `${SITE.url}${article.targetUrl}#faq`,
+  mainEntity: article.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={article.htmlTitle}
+  description={article.metaDescription}
+  canonicalPath={article.targetUrl}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '节点与线路', href: '/jiedian-zhuanti/' },
+    { name: clusterMeta ? clusterMeta.name : article.pillar, href: `/jiedian-zhuanti/${article.cluster}/` },
+    { name: article.primaryKeyword, href: article.targetUrl },
+  ]}
+  extraJsonLd={[articleJsonLd, faqJsonLd]}
+>
+  <article class="jd27-wrap jd27-section">
+    <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+      <a href={`/jiedian-zhuanti/${article.cluster}/`} class="jd27-badge jd27-badge-teal">
+        {clusterMeta ? `${clusterMeta.code} · ${clusterMeta.name}` : article.pillar}
+      </a>
+      <span class="jd27-badge jd27-badge-copper jd27-mono">#{String(article.id).padStart(3, '0')} · {article.searchIntent}</span>
+      <span class="jd27-badge jd27-badge-muted jd27-mono">{article.primaryKeyword}</span>
+    </div>
+
+    <h1 class="jd27-h1">{article.title}</h1>
+
+    <div class="jd27-article-meta">
+      <span>发刊时间：<time datetime={article.publishedAt}>{article.publishedAt.replace(/-/g, '.')}</time></span>
+      <span>预计研读：{article.readingMinutes} 分钟</span>
+      <span>适配群组：{article.targetAudience}</span>
+    </div>
+
+    <!-- Answer-First 开篇直答框 -->
+    <section class="jd27-answer-box" aria-labelledby="answer-first-title">
+      <h2 id="answer-first-title" class="jd27-h3" style="color: var(--jd27-teal);">{article.answerFirst.heading}</h2>
+      <p style="margin: 0 0 0.65rem;">{article.answerFirst.summary}</p>
+      <ul style="margin: 0 0 0.65rem; padding-left: 1.2rem; font-size: 0.91rem; color: var(--jd27-ink-2);">
+        {article.answerFirst.keyPoints.map((pt) => (
+          <li>{pt}</li>
+        ))}
+      </ul>
+      <p style="margin: 0; font-size: 0.81rem; color: var(--jd27-ink-muted);">
+        {article.answerFirst.evidenceBoundary}
+      </p>
+    </section>
+
+    <!-- 章节导航目录 -->
+    <nav class="jd27-toc" aria-label="文章章节导航">
+      <div style="font-size: 0.86rem; font-weight: 700; color: var(--jd27-ink);">正文结构导航</div>
+      <ol class="jd27-toc-list">
+        {article.sections.map((sec) => (
+          <li><a href={`#${sec.id}`}>{sec.heading}</a></li>
+        ))}
+        <li><a href="#article-faq">专向十则问答（FAQ）</a></li>
+      </ol>
+    </nav>
+
+    <!-- 实质正文区 -->
+    <div class="jd27-article-body">
+      {article.sections.map((sec) => (
+        <section id={sec.id} class="jd27-article-sec" aria-labelledby={`${sec.id}-h`}>
+          <h2 id={`${sec.id}-h`} class="jd27-h2">{sec.heading}</h2>
+          {sec.paragraphs.map((p) => (
+            <p>{p}</p>
+          ))}
+          {sec.blocks && sec.blocks.map((blk) => {
+            if (blk.type === 'table') {
+              return (
+                <div style="margin: 1rem 0 1.25rem;">
+                  <div style="font-size: 0.86rem; font-weight: 700; margin-bottom: 0.45rem; color: var(--jd27-ink);">{blk.caption}</div>
+                  <div class="jd27-table-scroll">
+                    <table class="jd27-table">
+                      <thead>
+                        <tr>
+                          {blk.headers.map((h) => <th>{h}</th>)}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {blk.rows.map((row) => (
+                          <tr>
+                            {row.map((cell) => <td>{cell}</td>)}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              );
+            }
+            if (blk.type === 'diagram') {
+              return (
+                <div class="jd27-diagram-box">
+                  <div style="font-size: 0.9rem; font-weight: 700; color: #ffd3c2;">{blk.title}</div>
+                  <div class="jd27-diagram-flow">
+                    {blk.steps.map((st) => (
+                      <div class="jd27-diagram-step">
+                        <span class="jd27-mono" style="font-size: 0.72rem; color: #ffd3c2;">{st.tag}</span>
+                        <div style="font-weight: 700; font-size: 0.95rem; margin: 0.2rem 0;">{st.label}</div>
+                        <div style="font-size: 0.81rem; color: var(--jd27-obsidian-muted);">{st.detail}</div>
+                      </div>
+                    ))}
+                  </div>
+                  <p style="margin: 0.7rem 0 0; font-size: 0.78rem; color: var(--jd27-obsidian-muted);">{blk.note}</p>
+                </div>
+              );
+            }
+            if (blk.type === 'callout') {
+              return (
+                <aside class:list={['jd27-callout', { 'is-copper': blk.tone === 'copper' }]}>
+                  <strong style="display: block; margin-bottom: 0.3rem;">{blk.title}</strong>
+                  <p style="margin: 0; font-size: 0.9rem; color: var(--jd27-ink-2);">{blk.body}</p>
+                </aside>
+              );
+            }
+            if (blk.type === 'checklist') {
+              return (
+                <div class="jd27-checklist">
+                  <strong>{blk.title}</strong>
+                  <ul>
+                    {blk.items.map((it) => <li>{it}</li>)}
+                  </ul>
+                </div>
+              );
+            }
+            if (blk.type === 'code') {
+              return (
+                <div class="jd27-code-wrap">
+                  <div style="display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.78rem; color: #ffd3c2;">
+                    <strong>{blk.title}</strong>
+                    <span class="jd27-mono">{blk.lang}</span>
+                  </div>
+                  <pre class="jd27-code"><code>{blk.code}</code></pre>
+                </div>
+              );
+            }
+            if (blk.type === 'kvlist') {
+              return (
+                <div style="margin: 1rem 0 1.25rem;">
+                  <div style="font-size: 0.9rem; font-weight: 700; margin-bottom: 0.5rem;">{blk.title}</div>
+                  <div class="jd27-kv-grid">
+                    {blk.items.map((it) => (
+                      <div class="jd27-kv-item">
+                        <div style="font-weight: 700; font-size: 0.88rem; color: var(--jd27-teal); margin-bottom: 0.2rem;">{it.term}</div>
+                        <div style="font-size: 0.84rem; color: var(--jd27-ink-2);">{it.desc}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
+            return null;
+          })}
+        </section>
+      ))}
+    </div>
+
+    <!-- 主打品牌 SSOT 现售套餐表（如为品牌专章） -->
+    {featuredBrand && (
+      <section class="jd27-article-sec" aria-labelledby="ssot-brand-plans">
+        <div class="jd27-section-head">
+          <div>
+            <span class="jd27-badge jd27-badge-copper jd27-mono">#{featuredBrand.rank} · {getRankBadgeText(featuredBrand.rankRule)}</span>
+            <h2 id="ssot-brand-plans" class="jd27-h2" style="margin-top: 0.35rem;">{featuredBrand.name} 在录方案规格明细（共 {featuredBrand.plans.length} 档）</h2>
+          </div>
+          <a href={`/jichang-minglu/${featuredBrand.slug}/`} class="jd27-btn jd27-btn-outline">浏览完整品牌档案 →</a>
+        </div>
+        <div class="jd27-table-scroll">
+          <table class="jd27-table">
+            <thead>
+              <tr>
+                <th>档位标识</th>
+                <th>周期形态</th>
+                <th>参考价目</th>
+                <th>月/总流量</th>
+                <th>单吉折价</th>
+                <th>额度结转规则</th>
+              </tr>
+            </thead>
+            <tbody>
+              {featuredBrand.plans.map((p) => (
+                <tr>
+                  <td><strong>{p.name}</strong></td>
+                  <td>{formatBillingType(p.billingType)}</td>
+                  <td class="jd27-mono"><strong>¥{p.priceCny}</strong></td>
+                  <td class="jd27-mono">{p.trafficGb} GB</td>
+                  <td class="jd27-mono" style="color: var(--jd27-teal);">{calcEffectiveGbPrice(p)}</td>
+                  <td style="font-size: 0.84rem; color: var(--jd27-ink-2);">{formatResetPolicy(p)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div class="jd27-card" style="margin-top: 1rem;">
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+            <div>
+              <strong>{featuredBrand.name} 核定访问信息</strong>
+              <div class="jd27-mono jd27-url-break" style="font-size: 0.82rem; color: var(--jd27-ink-2); margin-top: 0.25rem;">
+                {featuredBrand.officialUrl && <>独立主页：{featuredBrand.officialUrl} · </>}
+                邀请标识：{featuredBrand.inviteCode}
+                {featuredBrand.couponCode && <> · 优惠码：{featuredBrand.couponCode}</>}
+              </div>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+              {featuredBrand.couponCode && (
+                <button type="button" class="jd27-copy-btn" data-copy-text={featuredBrand.couponCode}>
+                  复制优惠码: {featuredBrand.couponCode}
+                </button>
+              )}
+              <a
+                href={featuredBrand.affiliateUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="jd27-btn jd27-btn-primary"
+              >
+                前往 {featuredBrand.name} 通道
+              </a>
+            </div>
+          </div>
+          <DisclosureNote compact />
+        </div>
+      </section>
+    )}
+
+    <!-- 文内关联品牌 SSOT 卡片 -->
+    {relatedBrands.length > 0 && (
+      <section class="jd27-article-sec" aria-labelledby="related-ssot-brands">
+        <h2 id="related-ssot-brands" class="jd27-h2">本文对照涉及的锁定序列品牌参考</h2>
+        <div class="jd27-grid-3">
+          {relatedBrands.map((b) => (
+            <article class="jd27-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+              <div>
+                <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;">
+                  <span class="jd27-badge jd27-badge-copper jd27-mono">#{b.rank} {b.name}</span>
+                  <span class="jd27-mono" style="font-size: 0.8rem; color: var(--jd27-teal);">¥{b.minPriceCny} 起</span>
+                </div>
+                <p style="margin: 0.5rem 0; font-size: 0.84rem; color: var(--jd27-ink-2);">
+                  {b.lineType} · {b.protocols.join(' / ')}
+                  {b.couponCode ? ` · 优惠码 ${b.couponCode}` : ' · 透明直购'}
+                </p>
+              </div>
+              <div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.35rem;">
+                  <a href={`/jichang-minglu/${b.slug}/`} class="jd27-btn jd27-btn-outline" style="min-height: 38px; padding: 0.25rem 0.7rem; font-size: 0.82rem;">
+                    查看档案
+                  </a>
+                  <a
+                    href={b.affiliateUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    class="jd27-btn jd27-btn-primary"
+                    style="min-height: 38px; padding: 0.25rem 0.7rem; font-size: 0.82rem;"
+                  >
+                    注册通道
+                  </a>
+                </div>
+                <DisclosureNote compact />
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <!-- 权威参考来源与口径 -->
+    <section class="jd27-article-sec" aria-labelledby="refs-heading">
+      <h2 id="refs-heading" class="jd27-h2">资料依据与技术参考文献</h2>
+      <ul class="jd27-ref-list">
+        {article.references.map((r) => (
+          <li>
+            <strong>{r.source}</strong>（{r.scope}）：{r.note}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- 10 条独立 FAQ -->
+    <FaqBlock items={article.faqs} heading={`${article.primaryKeyword} · 常见专向问答（${article.faqs.length} 条）`} id="article-faq" />
+
+    <!-- 站内延伸内链与上下篇导航 -->
+    <section class="jd27-article-sec" aria-labelledby="links-heading">
+      <h2 id="links-heading" class="jd27-h2">站内关联专题与工具衔接</h2>
+      <div class="jd27-grid-2">
+        {article.internalLinks.map((lk) => (
+          <a href={lk.href} class="jd27-card" style="display: block; color: var(--jd27-ink);">
+            <strong style="color: var(--jd27-teal);">{lk.label} →</strong>
+            <div style="font-size: 0.83rem; color: var(--jd27-ink-2); margin-top: 0.25rem;">{lk.reason}</div>
+          </a>
+        ))}
+      </div>
+
+      <div class="jd27-pager">
+        {prev ? (
+          <a href={prev.targetUrl} class="jd27-card" style="display: block;">
+            <span class="jd27-mono" style="font-size: 0.76rem; color: var(--jd27-ink-muted);">← 上一篇 (#{String(prev.id).padStart(3, '0')})</span>
+            <div style="font-weight: 700; color: var(--jd27-ink); margin-top: 0.25rem;">{prev.title}</div>
+          </a>
+        ) : (
+          <a href="/jiedian-wenzhang/" class="jd27-card" style="display: block;">
+            <span class="jd27-mono" style="font-size: 0.76rem; color: var(--jd27-ink-muted);">← 返回文库目录</span>
+            <div style="font-weight: 700; color: var(--jd27-ink); margin-top: 0.25rem;">查阅 200 篇节点研究总台账</div>
+          </a>
+        )}
+        {next ? (
+          <a href={next.targetUrl} class="jd27-card" style="display: block;">
+            <span class="jd27-mono" style="font-size: 0.76rem; color: var(--jd27-ink-muted);">下一篇 (#{String(next.id).padStart(3, '0')}) →</span>
+            <div style="font-weight: 700; color: var(--jd27-ink); margin-top: 0.25rem;">{next.title}</div>
+          </a>
+        ) : (
+          <a href="/jiedian-wenzhang/" class="jd27-card" style="display: block;">
+            <span class="jd27-mono" style="font-size: 0.76rem; color: var(--jd27-ink-muted);">目录全览 →</span>
+            <div style="font-weight: 700; color: var(--jd27-ink); margin-top: 0.25rem;">进入 200 篇节点研究全目录</div>
+          </a>
+        )}
+      </div>
+
+      {clusterPeers.length > 0 && (
+        <div style="margin-top: 1.5rem;">
+          <h3 class="jd27-h3">同专题延伸阅读</h3>
+          <div class="jd27-grid-3">
+            {clusterPeers.map((peer) => (
+              <a href={peer.targetUrl} class="jd27-card" style="display: block;">
+                <span class="jd27-badge jd27-badge-muted jd27-mono">#{String(peer.id).padStart(3, '0')}</span>
+                <div style="font-weight: 700; font-size: 0.9rem; color: var(--jd27-ink); margin-top: 0.4rem;">{peer.title}</div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+    </section>
+  </article>
+</BaseLayout>

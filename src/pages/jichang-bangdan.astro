@@ -1,0 +1,115 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DisclosureNote from '../components/DisclosureNote.astro';
+import { SITE } from '../data/site';
+import { BRANDS, formatBillingType, getRankBadgeText } from '../lib/ssot';
+
+const listJsonLd = {
+  '@type': 'ItemList',
+  '@id': `${SITE.url}/jichang-bangdan/#itemlist`,
+  name: '2027 核心机场推荐排行榜 (第1-20名)',
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  numberOfItems: BRANDS.length,
+  itemListElement: BRANDS.map((b) => ({
+    '@type': 'ListItem',
+    position: b.rank,
+    name: `#${b.rank} ${b.name}`,
+    url: `${SITE.url}/jichang-minglu/${b.slug}/`,
+  })),
+};
+---
+
+<BaseLayout
+  title="2027 机场推荐排行榜：20 家核心机场固定序列与套餐参数横评 — 2027节点推荐"
+  description="2027 机场推荐总榜严格执行第1名环球梯、第2名大佬云、第3名云界线及第7-9名固定席位，第4-6名与10-20名持久化锁存，公开全站 78 档参考套餐与官方推广入口。"
+  canonicalPath="/jichang-bangdan/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '机场推荐榜', href: '/jichang-bangdan/' },
+  ]}
+  extraJsonLd={[listJsonLd]}
+>
+  <section class="jd27-wrap jd27-section">
+    <span class="jd27-badge jd27-badge-copper">2027 核心推荐榜 · 统一数据底座驱动</span>
+    <h1 class="jd27-h1">2027 机场推荐排行榜：20 家持久化锁定序列与节点特征总览</h1>
+
+    <div class="jd27-answer-box">
+      <p style="margin: 0;">
+        <strong>榜单口径声明：</strong>本榜由持久化排位文件（<code class="jd27-mono">rankings.lock.json</code>）唯一驱动。其中 <strong>#1 环球梯</strong>、<strong>#2 大佬云</strong>、<strong>#3 云界线</strong>、<strong>#7 闪跃</strong>、<strong>#8 极连云</strong>、<strong>#9 光速云</strong> 为永久固定顺位；第 4–6 名与第 10–20 名在建站初始化时随机生成一次并永久锁存。该顺序为本站商业推荐排位，与实测速度结论分开呈现。
+      </p>
+    </div>
+
+    <div class="jd27-filter-bar" role="group" aria-label="排行榜条件筛选">
+      <button type="button" class="jd27-filter-btn is-active" data-rank-filter="all">全部 20 家</button>
+      <button type="button" class="jd27-filter-btn" data-rank-filter="fixed">固定顺位 (#1–3 / #7–9)</button>
+      <button type="button" class="jd27-filter-btn" data-rank-filter="iepl">含 IEPL 专线</button>
+      <button type="button" class="jd27-filter-btn" data-rank-filter="trojan">支持 Trojan</button>
+      <button type="button" class="jd27-filter-btn" data-rank-filter="onetime">含不限时买断包</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 1rem;">
+      {BRANDS.map((b) => {
+        const tags = ['all'];
+        if (b.rankRule.startsWith('fixed_')) tags.push('fixed');
+        if (b.lineType.includes('IEPL')) tags.push('iepl');
+        if (b.protocols.includes('Trojan')) tags.push('trojan');
+        if (b.plans.some((p) => p.billingType === 'onetime')) tags.push('onetime');
+        return (
+          <article class="jd27-card" data-brand-row data-filter-tags={tags.join(',')} style={b.rank === 1 ? 'border-left: 5px solid var(--jd27-copper);' : ''}>
+            <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.75rem;">
+              <div>
+                <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+                  <span class="jd27-badge jd27-badge-copper jd27-mono">#{b.rank}</span>
+                  <h2 class="jd27-h2" style="margin: 0; font-size: 1.25rem;">
+                    <a href={`/jichang-minglu/${b.slug}/`} style="color: var(--jd27-ink);">{b.name}</a>
+                  </h2>
+                  <span class="jd27-badge jd27-badge-teal">{b.lineType}</span>
+                  <span class="jd27-badge jd27-badge-muted">{getRankBadgeText(b.rankRule)}</span>
+                </div>
+                <p style="margin: 0.5rem 0; font-size: 0.9rem; color: var(--jd27-ink-2);">{b.nodeProfile}</p>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center;">
+                {b.couponCode ? (
+                  <button type="button" class="jd27-copy-btn" data-copy-text={b.couponCode}>
+                    优惠码: {b.couponCode}
+                  </button>
+                ) : (
+                  <span class="jd27-badge jd27-badge-muted">无码直购</span>
+                )}
+                <a
+                  href={b.affiliateUrl}
+                  target="_blank"
+                  rel="nofollow sponsored noopener noreferrer"
+                  class="jd27-btn jd27-btn-primary"
+                >
+                  前往官网通道
+                </a>
+                <a href={`/jichang-minglu/${b.slug}/`} class="jd27-btn jd27-btn-outline">
+                  查看 10 问档案
+                </a>
+              </div>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; padding-top: 0.6rem; border-top: 1px solid var(--jd27-border); font-size: 0.82rem;">
+              <span>协议栈：<strong class="jd27-mono">{b.protocols.join(' + ')}</strong></span>
+              <span>·</span>
+              <span>最低参考：<strong class="jd27-mono">¥{b.minPriceCny}</strong></span>
+              <span>·</span>
+              <span>
+                主力档位：
+                {b.plans.slice(0, 3).map((p, idx) => (
+                  <span>
+                    {idx > 0 ? ' / ' : ''}
+                    {p.name}（¥{p.priceCny}·{formatBillingType(p.billingType)}）
+                  </span>
+                ))}
+              </span>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+    <DisclosureNote />
+  </section>
+</BaseLayout>

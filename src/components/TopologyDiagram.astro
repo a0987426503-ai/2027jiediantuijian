@@ -1,0 +1,42 @@
+<div class="jd27-card" style="background: #1B2320; color: #EDE8DC; border-color: #30403A;">
+  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+    <span class="jd27-badge" style="background: #24302B; color: #FFD3C2; border: 1px solid #B84A24;">
+      NODE TOPOLOGY · 线路路径示意图
+    </span>
+    <span class="jd27-mono" style="font-size: 0.75rem; color: #B7C2BC;">IEPL / IPLC / BGP</span>
+  </div>
+
+  <svg viewBox="0 0 460 215" fill="none" role="img" aria-label="跨境节点线路拓扑结构示意图：本地客户端经由国内中转网关通过IEPL/IPLC专线直连香港、日本、新加坡与美西落地节点">
+    <rect x="8" y="8" width="444" height="199" rx="10" fill="#141B18" stroke="#30403A" />
+    <path d="M98 108 L186 108" stroke="#B84A24" stroke-width="2.5" stroke-dasharray="5 4" />
+    <path d="M268 108 L350 48" stroke="#1C5D53" stroke-width="2.5" />
+    <path d="M268 108 L350 88" stroke="#1C5D53" stroke-width="2.5" />
+    <path d="M268 108 L350 128" stroke="#B84A24" stroke-width="2.5" />
+    <path d="M268 108 L350 168" stroke="#5A7269" stroke-width="2" />
+
+    <rect x="20" y="76" width="80" height="64" rx="8" fill="#24302B" stroke="#4C544F" />
+    <text x="60" y="102" text-anchor="middle" fill="#EDE8DC" font-size="12" font-weight="700">本地客户端</text>
+    <text x="60" y="122" text-anchor="middle" fill="#B7C2BC" font-size="10">VLESS / Trojan</text>
+
+    <rect x="184" y="72" width="86" height="72" rx="8" fill="#2B211D" stroke="#B84A24" stroke-width="1.5" />
+    <text x="227" y="99" text-anchor="middle" fill="#FFD3C2" font-size="12" font-weight="700">国内入口</text>
+    <text x="227" y="117" text-anchor="middle" fill="#EDE8DC" font-size="10">粤/沪/京 BGP</text>
+    <text x="227" y="132" text-anchor="middle" fill="#B84A24" font-size="9">IEPL / IPLC</text>
+
+    <rect x="348" y="32" width="90" height="30" rx="6" fill="#1C5D53" />
+    <text x="393" y="51" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">香港 HK · 近端</text>
+
+    <rect x="348" y="72" width="90" height="30" rx="6" fill="#1C5D53" />
+    <text x="393" y="91" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">日本 JP · 亚太</text>
+
+    <rect x="348" y="112" width="90" height="30" rx="6" fill="#B84A24" />
+    <text x="393" y="131" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">新加坡 SG · 枢纽</text>
+
+    <rect x="348" y="152" width="90" height="30" rx="6" fill="#24302B" stroke="#4C544F" />
+    <text x="393" y="171" text-anchor="middle" fill="#EDE8DC" font-size="11" font-weight="700">美西 / 欧区 AI</text>
+  </svg>
+
+  <p style="margin: 0.65rem 0 0; font-size: 0.8rem; color: #B7C2BC;">
+    说明：此为跨境代理常见路径架构概念图；实际节点地区覆盖与可用性受宽带接入网与客户端规则影响，不构成实时测速数据。
+  </p>
+</div>

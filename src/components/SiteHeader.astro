@@ -1,0 +1,103 @@
+---
+import BrandLogo from './BrandLogo.astro';
+import { NAV_GROUPS, SITE } from '../data/site';
+
+interface Props {
+  currentPath?: string;
+}
+const { currentPath = '/' } = Astro.props;
+---
+
+<div class="jd27-topbar">
+  <div class="jd27-wrap jd27-topbar-inner">
+    <span>
+      No.1 环球梯权威 SSOT（月付 ¥19 起 · 优惠码 <strong class="jd27-mono">HQ66</strong> · 闪电鼠新码 <strong class="jd27-mono">iDcKeUkn</strong>）
+    </span>
+    <span>
+      {SITE.disclosureText} · <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer">TG {SITE.telegramHandle}</a>
+    </span>
+  </div>
+</div>
+
+<header class="jd27-header">
+  <div class="jd27-wrap jd27-header-inner">
+    <a href="/" class="jd27-brand-link" aria-label="2027节点推荐首页">
+      <BrandLogo size={36} />
+      <span class="jd27-brand-text">
+        <span class="jd27-brand-name">{SITE.name}</span>
+        <span class="jd27-brand-sub">{SITE.engMark}</span>
+      </span>
+    </a>
+
+    <nav class="jd27-nav" aria-label="主导航">
+      {NAV_GROUPS.map((group) => {
+        const active =
+          group.href === '/'
+            ? currentPath === '/'
+            : currentPath.startsWith(group.href);
+        return (
+          <div class="jd27-nav-item">
+            <a
+              href={group.href}
+              class:list={['jd27-nav-trigger', { 'is-active': active }]}
+              aria-current={active ? 'page' : undefined}
+            >
+              {group.label}
+              {group.children.length > 0 && <span aria-hidden="true">▾</span>}
+            </a>
+            {group.children.length > 0 && (
+              <div class="jd27-dropdown" role="menu">
+                {group.children.map((sub) => (
+                  <a href={sub.href} class="jd27-drop-link" role="menuitem">
+                    <span class="jd27-drop-title">{sub.label}</span>
+                    <span class="jd27-drop-desc">{sub.desc}</span>
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </nav>
+
+    <div class="jd27-header-actions">
+      <a href="/chaxun/" class="jd27-search-pill" aria-label="站内全文搜索">
+        <span aria-hidden="true">⌕</span>
+        <span>检索</span>
+      </a>
+      <button
+        type="button"
+        id="jd27-menu-toggle"
+        class="jd27-menu-btn"
+        aria-expanded="false"
+        aria-controls="jd27-mobile-drawer"
+        aria-label="展开移动菜单"
+      >
+        菜单
+      </button>
+    </div>
+  </div>
+
+  <div id="jd27-mobile-drawer" class="jd27-mobile-drawer" aria-label="移动端菜单">
+    <div class="jd27-wrap">
+      {NAV_GROUPS.map((group) => (
+        <details class="jd27-mobile-group" open={group.href !== '/' && currentPath.startsWith(group.href)}>
+          <summary>
+            <a href={group.href}>{group.label}</a>
+          </summary>
+          {group.children.length > 0 && (
+            <div class="jd27-mobile-links">
+              {group.children.map((sub) => (
+                <a href={sub.href}>{sub.label}</a>
+              ))}
+            </div>
+          )}
+        </details>
+      ))}
+      <div style="margin-top: 0.75rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+        <a href="/chaxun/" class="jd27-btn jd27-btn-teal" style="flex: 1 1 140px;">站内检索</a>
+        <a href="/huanqiuti-zhuanqu/" class="jd27-btn jd27-btn-primary" style="flex: 1 1 140px;">直达 #1 环球梯</a>
+      </div>
+    </div>
+  </div>
+</header>

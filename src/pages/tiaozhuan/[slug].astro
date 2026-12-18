@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DisclosureNote from '../../components/DisclosureNote.astro';
+import { BRANDS, type BrandRecord } from '../../lib/ssot';
+
+export function getStaticPaths() {
+  return BRANDS.map((brand) => ({
+    params: { slug: brand.slug },
+    props: { brand },
+  }));
+}
+
+interface Props {
+  brand: BrandRecord;
+}
+
+const { brand } = Astro.props;
+---
+
+<BaseLayout
+  title={`前往 ${brand.name} 核验通道 — 2027节点推荐跳转网关`}
+  description={`通过 2027节点推荐 统一安全跳转网关访问 ${brand.name}（携带完整邀请标识 ${brand.inviteCode}）。`}
+  canonicalPath={`/tiaozhuan/${brand.slug}/`}
+  robots="noindex, nofollow"
+  pagefindIgnore={true}
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '20家机场库', href: '/jichang-minglu/' },
+    { name: `${brand.name} 通道`, href: `/tiaozhuan/${brand.slug}/` },
+  ]}
+>
+  <section class="jd27-wrap jd27-section" style="max-width: 760px;">
+    <span class="jd27-badge jd27-badge-copper">出站推广参数核验网关</span>
+    <h1 class="jd27-h1">即将前往：#{brand.rank} {brand.name}</h1>
+
+    <div class="jd27-card">
+      <p style="margin-top: 0;">
+        为保护原始邀请参数（含 Hash 路由与大小写区分）不被浏览器清理或第三方劫持，本站统一收口至本安全确认页由您主动点击跳转。
+      </p>
+      <div style="background: var(--jd27-canvas); padding: 0.85rem; border-radius: 6px; margin: 1rem 0;">
+        <div style="font-size: 0.8rem; color: var(--jd27-ink-muted);">核验目标推广地址：</div>
+        <div class="jd27-mono jd27-url-break" style="font-size: 0.85rem; font-weight: 700; color: var(--jd27-ink);">
+          {brand.affiliateUrl}
+        </div>
+        <div style="margin-top: 0.5rem; font-size: 0.82rem;">
+          邀请标识：<strong class="jd27-mono">{brand.inviteCode}</strong> · 优惠码：
+          <strong class="jd27-mono">{brand.couponCode || '暂无公开优惠码'}</strong>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center;">
+        <a
+          href={brand.affiliateUrl}
+          target="_blank"
+          rel="nofollow sponsored noopener noreferrer"
+          class="jd27-btn jd27-btn-primary"
+        >
+          确认并前往 {brand.name}
+        </a>
+        {brand.couponCode && (
+          <button type="button" class="jd27-copy-btn" data-copy-text={brand.couponCode}>
+            先复制优惠码: {brand.couponCode}
+          </button>
+        )}
+        <a href={`/jichang-minglu/${brand.slug}/`} class="jd27-btn jd27-btn-outline">
+          返回 {brand.name} 档案
+        </a>
+      </div>
+      <DisclosureNote />
+    </div>
+  </section>
+</BaseLayout>

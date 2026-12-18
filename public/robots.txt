@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /chaxun/
+Disallow: /tiaozhuan/
+
+Sitemap: https://2027jiediantuijian.mom/sitemap-index.xml

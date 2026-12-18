@@ -1,0 +1,147 @@
+---
+import '../styles/global.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE } from '../data/site';
+
+interface BreadcrumbItem {
+  name: string;
+  href: string;
+}
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  robots?: string;
+  breadcrumbs?: BreadcrumbItem[];
+  extraJsonLd?: Record<string, unknown>[];
+  pagefindIgnore?: boolean;
+  loadPagefindAssets?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  robots = 'index, follow',
+  breadcrumbs = [],
+  extraJsonLd = [],
+  pagefindIgnore = false,
+  loadPagefindAssets = false,
+} = Astro.props;
+
+const normalizedPath = canonicalPath === '/404.html' ? '/404.html' : canonicalPath.endsWith('/') ? canonicalPath : `${canonicalPath}/`;
+const canonicalUrl = `${SITE.url}${normalizedPath}`;
+const ogImageUrl = `${SITE.url}/og-cover.svg`;
+
+const graphNodes: Record<string, unknown>[] = [
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    url: `${SITE.url}/`,
+    name: SITE.name,
+    description: SITE.description,
+    inLanguage: 'zh-CN',
+  },
+  {
+    '@type': 'Organization',
+    '@id': `${SITE.url}/#organization`,
+    name: SITE.name,
+    url: `${SITE.url}/`,
+    sameAs: [SITE.telegramUrl],
+  },
+  {
+    '@type': 'WebPage',
+    '@id': `${canonicalUrl}#webpage`,
+    url: canonicalUrl,
+    name: title,
+    description,
+    isPartOf: { '@id': `${SITE.url}/#website` },
+    inLanguage: 'zh-CN',
+  },
+];
+
+if (breadcrumbs.length > 0) {
+  graphNodes.push({
+    '@type': 'BreadcrumbList',
+    '@id': `${canonicalUrl}#breadcrumb`,
+    itemListElement: breadcrumbs.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: b.name,
+      item: `${SITE.url}${b.href}`,
+    })),
+  });
+}
+
+for (const block of extraJsonLd) {
+  graphNodes.push(block);
+}
+
+const jsonLdString = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': graphNodes,
+});
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {loadPagefindAssets && <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />}
+    <script type="application/ld+json" set:html={jsonLdString} />
+  </head>
+  <body>
+    <a class="jd27-sr-only" href="#main-content">跳至主要内容</a>
+    <SiteHeader currentPath={normalizedPath} />
+
+    <main id="main-content" data-pagefind-body={pagefindIgnore ? undefined : true} data-pagefind-ignore={pagefindIgnore ? 'all' : undefined}>
+      {breadcrumbs.length > 0 && (
+        <div class="jd27-wrap">
+          <nav class="jd27-breadcrumb" aria-label="面包屑导航">
+            {breadcrumbs.map((b, idx) => (
+              <>
+                {idx > 0 && <span aria-hidden="true">/</span>}
+                {idx === breadcrumbs.length - 1 ? (
+                  <span aria-current="page" style="color: var(--jd27-ink); font-weight: 600;">{b.name}</span>
+                ) : (
+                  <a href={b.href}>{b.name}</a>
+                )}
+              </>
+            ))}
+          </nav>
+        </div>
+      )}
+      <slot />
+    </main>
+
+    <SiteFooter />
+    {loadPagefindAssets && (
+      <script is:inline src="/pagefind/pagefind-ui.js"></script>
+    )}
+    <script>
+      import '../scripts/ui.ts';
+    </script>
+  </body>
+</html>

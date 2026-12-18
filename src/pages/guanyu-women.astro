@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE } from '../data/site';
+---
+
+<BaseLayout
+  title="关于 2027节点推荐 与联系方式（Telegram @swbl1100）"
+  description="介绍 2027节点推荐 的站点设计理念、内容三大架构及唯一对外联络窗口 @swbl1100。"
+  canonicalPath="/guanyu-women/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '关于本站', href: '/guanyu-women/' },
+  ]}
+>
+  <section class="jd27-wrap jd27-section jd27-prose">
+    <span class="jd27-badge jd27-badge-teal">站点背景 · 联络窗口</span>
+    <h1 class="jd27-h1">关于 {SITE.name}（{SITE.domain}）</h1>
+
+    <div class="jd27-card" style="margin-bottom: 1.25rem;">
+      <h2 class="jd27-h2">我们为什么要重建一套以“节点拓扑”为切口的推荐门户？</h2>
+      <p>
+        过往大量同类网站往往陷入两个极端：要么堆砌毫无实质参数依据的营销吹捧，要么彻底偏离机场选型主业沦为泛泛而谈的教程百科。{SITE.name} 立足于<strong>“机场推荐为核心、节点工程为骨架、透明算价为标尺”</strong>三大支柱：一方面以锁定排行榜、十档 SSOT 档案与 78 档参考套餐确保用户快速锁定核心服务商，另一方面通过地域节点地理、海缆入口架构、协议兼容和消费避坑四大垂直集群帮买家把每一分钱花在真实契合自家宽带的节点上。
+      </p>
+    </div>
+
+    <div class="jd27-card" style="margin-bottom: 1.25rem;">
+      <h2 class="jd27-h2">四批次内容推进与独立原创承诺</h2>
+      <p>
+        站内共规划两百篇聚焦节点选型、区域落地、专线架构与实盘对比的专题文章，按二十、二十、一百、六十的四阶段稳步释放并配套两千条以上正文独立问答，全部内容逐一经过跨站语料校验以保证不套用、不抄袭、不堆砌机械同质文段。
+      </p>
+    </div>
+
+    <div class="jd27-card" style="border-left: 5px solid var(--jd27-copper);">
+      <h2 class="jd27-h2">唯一官方联络渠道与业务边界</h2>
+      <p>
+        <strong>指定 Telegram 账号：</strong>
+        <a href={SITE.telegramUrl} target="_blank" rel="noopener noreferrer" class="jd27-mono">
+          {SITE.telegramHandle}
+        </a>
+        （直达链接：<span class="jd27-mono">{SITE.telegramUrl}</span>）
+      </p>
+      <p style="margin-bottom: 0; font-size: 0.9rem; color: var(--jd27-ink-2);">
+        温馨提示：除上述 Telegram 账号外，本站未另外设立公共电子邮箱、电话客服或代理群组。该窗口仅受理站点资料勘误、最新优惠码变更提报及合作洽谈，不提供代充代购或各家机场内部工单协调服务。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

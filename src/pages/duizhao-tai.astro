@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DisclosureNote from '../components/DisclosureNote.astro';
+import { BRANDS } from '../lib/ssot';
+
+const comparePayload = JSON.stringify(
+  BRANDS.map((b) => ({
+    rank: b.rank,
+    slug: b.slug,
+    name: b.name,
+    lineType: b.lineType,
+    protocols: b.protocols,
+    couponCode: b.couponCode,
+    officialUrl: b.officialUrl,
+    minPriceCny: b.minPriceCny,
+    plans: b.plans,
+  }))
+);
+---
+
+<BaseLayout
+  title="20 家核心机场 1v1 横向对照工作台 — 2027节点推荐"
+  description="自由挑选任意两家现役核心机场品牌，实时并排比较专线属性、协议支持、优惠码、起步价与全部 78 档参考套餐规格。"
+  canonicalPath="/duizhao-tai/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '机场推荐榜', href: '/jichang-bangdan/' },
+    { name: '1v1 横向对照台', href: '/duizhao-tai/' },
+  ]}
+>
+  <section id="jd27-compare-root" class="jd27-wrap jd27-section">
+    <span class="jd27-badge jd27-badge-teal">动态比选工具 · 读取统一品牌数据源</span>
+    <h1 class="jd27-h1">20 家核心机场 1v1 横向对照台</h1>
+    <p style="color: var(--jd27-ink-2);">
+      同时选定左右两家机场即可并排查验排名、专线属性、协议兼容、优惠码与全周期套餐差额。筛选与比较不会更改全站持久化顺位。
+    </p>
+
+    <div class="jd27-card" style="margin: 1rem 0;">
+      <div class="jd27-grid-2">
+        <div>
+          <label for="cmp-brand-a" style="display: block; font-weight: 700; margin-bottom: 0.35rem;">左侧比选品牌 A</label>
+          <select id="cmp-brand-a" style="width: 100%; min-height: 44px; padding: 0.45rem; border: 1px solid var(--jd27-border-strong); border-radius: 6px; background: #fff;">
+            {BRANDS.map((b) => (
+              <option value={b.slug} selected={b.rank === 1}>#{b.rank} {b.name}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label for="cmp-brand-b" style="display: block; font-weight: 700; margin-bottom: 0.35rem;">右侧比选品牌 B</label>
+          <select id="cmp-brand-b" style="width: 100%; min-height: 44px; padding: 0.45rem; border: 1px solid var(--jd27-border-strong); border-radius: 6px; background: #fff;">
+            {BRANDS.map((b) => (
+              <option value={b.slug} selected={b.rank === 2}>#{b.rank} {b.name}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div id="cmp-result" class="jd27-table-scroll" aria-live="polite"></div>
+    <DisclosureNote />
+
+    <section class="jd27-section" aria-labelledby="compare-checklist-heading" style="padding-bottom: 0;">
+      <h2 id="compare-checklist-heading" class="jd27-h2">横向选型对照五步核对法</h2>
+      <div class="jd27-grid-2">
+        <article class="jd27-card">
+          <h3 class="jd27-h3">1. 核对入口链路异构性</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--jd27-ink-2);">
+            选购“主力 + 备线”双机场架构时，尽量避免两家均只跑单一相似入口通道。例如可优先用 #1 环球梯的物理专线搭配支持 BGP 多线接入的浪网或保留双协议的极连云，提升跨网晚高峰抗风险冗余。
+          </p>
+        </article>
+        <article class="jd27-card">
+          <h3 class="jd27-h3">2. 区分客户端协议下限</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--jd27-ink-2);">
+            现役 20 家全部接入主流 VLESS 协议生态，另有个别品牌并行保留 Trojan 协议栈。如果工作机或老旧旁路由暂时不便更新客户端核心，对照表中标注含双协议的品牌兼容宽容度通常更高。
+          </p>
+        </article>
+        <article class="jd27-card">
+          <h3 class="jd27-h3">3. 核验结账口令与透明直购</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--jd27-ink-2);">
+            有券码品牌需在结算面板严格核对字母大小写（例如 HQ66、sds88、JLY888、AMM）；对于无公开优惠码的透明直购品牌，则直接按官方公开实价对照单 GB 成本，无需额外检索失效第三方口令。
+          </p>
+        </article>
+        <article class="jd27-card">
+          <h3 class="jd27-h3">4. 落实首月试水再定年付</h3>
+          <p style="margin: 0; font-size: 0.88rem; color: var(--jd27-ink-2);">
+            横向对比若发现两家账面月单价相近，切勿因为年度包单价低几分钱就盲目跳过月度测试。坚持先用最低门槛月付检验自身宽带晚 20:00–23:00 的真实网页与终端响应，稳定后再谈长期留存。
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <script type="application/json" id="jd27-compare-data" set:html={comparePayload} />
+  </section>
+</BaseLayout>

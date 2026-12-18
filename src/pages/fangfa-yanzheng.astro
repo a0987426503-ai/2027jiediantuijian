@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { HISTORICAL_ISOLATION, RANKINGS_LOCK } from '../lib/ssot';
+---
+
+<BaseLayout
+  title="评测口径、固定排位锁与数据真实性边界 — 2027节点推荐"
+  description="说明 2027节点推荐 的商业顺位锁存逻辑、20 家现役档案与历史快照的边界划分，以及不虚构测速结论的编辑审计准则。"
+  canonicalPath="/fangfa-yanzheng/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '评测口径与排名声明', href: '/fangfa-yanzheng/' },
+  ]}
+>
+  <section class="jd27-wrap jd27-section jd27-prose">
+    <span class="jd27-badge jd27-badge-teal">透明方法论 · 站点治理基线</span>
+    <h1 class="jd27-h1">评测口径、固定排位锁与数据边界声明</h1>
+
+    <div class="jd27-card" style="margin-bottom: 1.25rem;">
+      <h2 class="jd27-h2">一、为什么区分“商业推荐顺位”与“客观实测成绩”？</h2>
+      <p>
+        跨海网络传输质量会随所在城市宽带运营商、晚高峰骨干负荷与当地接入网关状况时刻变化。本站拒绝把商业推荐榜单包装成普遍适用的绝对网速测分表。全站榜单序列唯一读取初始化阶段生成的锁定文件（口径版本：<code class="jd27-mono">{RANKINGS_LOCK.version}</code>），将环球梯列为恒定首位推荐，其余固定席与组内锁存位均确保跨页面显示一致、刷新不随机乱跳；同时我们在每一份档案页都建议读者先行用单月低门槛套餐在自己真实生活场景跑满晚八点至十一点周期。
+      </p>
+    </div>
+
+    <div class="jd27-card" style="margin-bottom: 1.25rem;">
+      <h2 class="jd27-h2">二、20 家现役单一权威数据源（SSOT）与历史档案隔离原则</h2>
+      <p>
+        为了避免多个页面之间价格标法相互打架，本站设立统一静态数据底座：所有排行榜列表、品牌主页、横向对照台与单 GB 精算表全部引用同一套 JSON 数据资产，杜绝在正文手写硬编码过期价目。环球梯十档现售目录严格按 2026 年 12 月校对资料实时运算，早已停供的历史低价条目被彻底移除出在售逻辑。
+      </p>
+      <p>
+        同时，历史资料里曾登记的个别早期独有品牌名称（包括 {HISTORICAL_ISOLATION.historicalOnlyExclusiveNames.join('、')}）一律划入隔离区，不参与现役二十强任何推荐比较，防止失效网址影响访问安全。
+      </p>
+    </div>
+
+    <div class="jd27-card">
+      <h2 class="jd27-h2">三、不虚构实测数据与内容更正准则</h2>
+      <p>
+        任何涉及延时毫秒数、峰值带宽 Mbps 或流媒体解锁列表的结论，在缺乏可复现时间点、地区运营商、测试设备与原始记录前，本站严禁编造或跨站搬运非本校对的测速图。所有价格与优惠口令均为档案整理期记录口径，随商家营销周期调整产生变动时，均以服务商官网收银台即时计算为准。如读者发现过时价目或链接变动，欢迎随时经页脚 Telegram 入口反馈纠错。
+      </p>
+    </div>
+  </section>
+</BaseLayout>

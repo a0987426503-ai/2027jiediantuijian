@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import DisclosureNote from '../components/DisclosureNote.astro';
+import FaqBlock from '../components/FaqBlock.astro';
+import { SITE } from '../data/site';
+import { BRANDS, HUANQIUTI_SSOT, calcEffectiveGbPrice, formatBillingType, formatResetPolicy } from '../lib/ssot';
+
+const huanqiuti = BRANDS[0];
+
+const faqJsonLd = {
+  '@type': 'FAQPage',
+  '@id': `${SITE.url}/huanqiuti-zhuanqu/#faq`,
+  mainEntity: huanqiuti.faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: f.answer,
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="环球梯专题中心（永久第1名）：10 档现售 SSOT 套餐、HQ66 优惠码与选型解析 — 2027节点推荐"
+  description="全站固定第1名核心主推品牌环球梯权威专题：全面核验月付19元起、学生年付96元及四档一次性不限时包共10档现售 SSOT，彻底清除旧版停售方案。"
+  canonicalPath="/huanqiuti-zhuanqu/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '环球梯一号', href: '/huanqiuti-zhuanqu/' },
+  ]}
+  extraJsonLd={[faqJsonLd]}
+>
+  <section class="jd27-wrap jd27-section">
+    <span class="jd27-badge jd27-badge-copper">NO.1 永久核心主推品牌 · 权威 SSOT</span>
+    <h1 class="jd27-h1">环球梯核心专题：IEPL 物理专线与 10 档现售方案全指南</h1>
+
+    <div class="jd27-answer-box">
+      <p style="margin: 0;">
+        <strong>最新权威核验结论（2026-12）：</strong>环球梯固定位居本站第 1 名。当前现售体系共包含 <strong>10 档有效方案</strong>：入门月付 <strong>¥19（110GB/月）</strong> 起步，高性价比学生年付为 <strong>¥96（60GB/月，全年 720GB）</strong>，并同步提供 30GB 至 1000GB 四档不按月清零买断包；早期已取消方案不再出现在现售列表。
+      </p>
+    </div>
+
+    <div class="jd27-card" style="margin: 1.25rem 0; border-left: 5px solid var(--jd27-copper);">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+        <div>
+          <h2 class="jd27-h2" style="margin-bottom: 0.25rem;">环球梯官方推广注册与优惠口令</h2>
+          <p class="jd27-mono jd27-url-break" style="margin: 0; font-size: 0.85rem; color: var(--jd27-ink-2);">
+            推广入口：{HUANQIUTI_SSOT.affiliateUrl}<br />
+            邀请标识：{HUANQIUTI_SSOT.inviteCode} · 优惠码：{HUANQIUTI_SSOT.couponCode}
+          </p>
+        </div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+          <button type="button" class="jd27-copy-btn" data-copy-text={HUANQIUTI_SSOT.couponCode}>
+            复制优惠码 {HUANQIUTI_SSOT.couponCode}
+          </button>
+          <a
+            href={HUANQIUTI_SSOT.affiliateUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            class="jd27-btn jd27-btn-primary"
+          >
+            直达环球梯官方通道
+          </a>
+        </div>
+      </div>
+      <DisclosureNote />
+    </div>
+
+    <div id="plans" class="jd27-section" style="padding-top: 1rem;">
+      <div class="jd27-section-head">
+        <h2 class="jd27-h2">现售 10 档 SSOT 完整套餐与单价矩阵</h2>
+        <div class="jd27-filter-bar" role="group" aria-label="环球梯套餐类型筛选" style="margin-bottom: 0;">
+          <button type="button" class="jd27-filter-btn is-active" data-plan-tab="all">全部 10 档</button>
+          <button type="button" class="jd27-filter-btn" data-plan-tab="monthly">月付档 (5)</button>
+          <button type="button" class="jd27-filter-btn" data-plan-tab="annual">学生年付 (1)</button>
+          <button type="button" class="jd27-filter-btn" data-plan-tab="onetime">不限时包 (4)</button>
+        </div>
+      </div>
+
+      <div class="jd27-table-scroll">
+        <table class="jd27-table">
+          <thead>
+            <tr>
+              <th>档位名</th>
+              <th>周期属性</th>
+              <th>参考标价</th>
+              <th>流量额</th>
+              <th>单吉折算</th>
+              <th>清零约定</th>
+            </tr>
+          </thead>
+          <tbody>
+            {HUANQIUTI_SSOT.plans.map((p) => (
+              <tr data-plan-type={p.billingType}>
+                <td><strong>{p.name}</strong></td>
+                <td>{formatBillingType(p.billingType)}</td>
+                <td class="jd27-mono"><strong>¥{p.priceCny}</strong></td>
+                <td class="jd27-mono">{p.trafficGb} GB</td>
+                <td class="jd27-mono" style="color: var(--jd27-teal);">{calcEffectiveGbPrice(p)}</td>
+                <td>{formatResetPolicy(p)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="student" class="jd27-grid-3" style="margin-top: 1.5rem;">
+      <article class="jd27-card">
+        <span class="jd27-badge jd27-badge-teal">场景一 · 学生与低耗固定派</span>
+        <h3 class="jd27-h3" style="margin-top: 0.5rem;">环球学生套餐（¥96/年 · 60GB/月）</h3>
+        <p style="margin: 0; font-size: 0.88rem; color: var(--jd27-ink-2);">
+          全年累计 720GB，折合每月花费约 ¥8.00。适合月流量平稳在 60GB 以内的文献检索、代码托管与文本 AI 用户，需留意每月配额不向后结转。
+        </p>
+      </article>
+      <article class="jd27-card">
+        <span class="jd27-badge jd27-badge-copper">场景二 · 主力高频率办公派</span>
+        <h3 class="jd27-h3" style="margin-top: 0.5rem;">月付 19 元起至 128 元极客档</h3>
+        <p style="margin: 0; font-size: 0.88rem; color: var(--jd27-ink-2);">
+          首次检验线路推荐由 ¥19（110GB）轻享月付切入；多设备远程协作与 4K 流媒体人群可无缝上探至 ¥39（280GB）、¥52（420GB）及 ¥69（600GB）。
+        </p>
+      </article>
+      <article class="jd27-card">
+        <span class="jd27-badge jd27-badge-muted">场景三 · 长期断网冷备派</span>
+        <h3 class="jd27-h3" style="margin-top: 0.5rem;">四档一次性不限时流量包</h3>
+        <p style="margin: 0; font-size: 0.88rem; color: var(--jd27-ink-2);">
+          覆盖 30GB（¥39）、80GB（¥99）、400GB（¥299）至 1000GB（¥688），不随自然月清零作废，适合作为第二机场异构容灾入口。
+        </p>
+      </article>
+    </div>
+
+    <div class="jd27-grid-2" style="margin-top: 1.5rem;">
+      <a href="/jiedian-wenzhang/huanqiuti-iepl-node-topology/" class="jd27-card" style="display: block;">
+        <span class="jd27-badge jd27-badge-copper jd27-mono">深度研究 #001</span>
+        <h3 class="jd27-h3" style="margin-top: 0.45rem; color: var(--jd27-ink);">环球梯 IEPL 节点架构深度拆解：物理专线选路与 10 档现售方案匹配指南</h3>
+        <p style="margin: 0; font-size: 0.84rem; color: var(--jd27-ink-2);">解析单跳物理专网、月付与四档无到期包折算矩阵以及 HQ66 结账验证实务。</p>
+      </a>
+      <a href="/jiedian-wenzhang/dual-airport-entry-heterogeneous-failover/" class="jd27-card" style="display: block;">
+        <span class="jd27-badge jd27-badge-teal jd27-mono">深度研究 #017</span>
+        <h3 class="jd27-h3" style="margin-top: 0.45rem; color: var(--jd27-ink);">双机场异构节点冗余方案：主用 IEPL 专线搭配 BGP 混合或不限时备线的实战组合</h3>
+        <p style="margin: 0; font-size: 0.84rem; color: var(--jd27-ink-2);">以环球梯 IEPL 为主用骨架，叠加极连云、闪跃或浪网构建防单点失效双线容灾。</p>
+      </a>
+    </div>
+
+    <FaqBlock items={huanqiuti.faqs} heading="环球梯专项常见问答（10 条）" id="hq-faq" />
+  </section>
+</BaseLayout>

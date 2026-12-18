@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import DisclosureNote from '../../components/DisclosureNote.astro';
+import { BRANDS, HISTORICAL_ISOLATION, getRankBadgeText } from '../../lib/ssot';
+---
+
+<BaseLayout
+  title="20 家核心机场品牌名录与档案索引（隔离历史归档）— 2027节点推荐"
+  description="2027节点推荐现役 20 家核心机场品牌完整索引，统一展示独立官网属性、带参推广入口、优惠码、专线架构、协议栈与各自 10 问 FAQ。"
+  canonicalPath="/jichang-minglu/"
+  breadcrumbs={[
+    { name: '首页', href: '/' },
+    { name: '20家机场库', href: '/jichang-minglu/' },
+  ]}
+>
+  <section class="jd27-wrap jd27-section">
+    <span class="jd27-badge jd27-badge-teal">现役 20 家核心 SSOT 名录</span>
+    <h1 class="jd27-h1">20 家核心机场品牌档案索引</h1>
+
+    <div class="jd27-answer-box">
+      <p style="margin: 0;">
+        <strong>名单隔离准则：</strong>{HISTORICAL_ISOLATION.policy} 现役仅严格保留下表 20 家核心机场，并已为每家建档独立页面、全部参考套餐与 10 条品牌专属 FAQ。
+      </p>
+    </div>
+
+    <div class="jd27-grid-3" style="margin-top: 1.25rem;">
+      {BRANDS.map((b) => (
+        <article class="jd27-card" style={b.rank === 1 ? 'border-top: 4px solid var(--jd27-copper);' : ''}>
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.4rem;">
+            <span class="jd27-badge jd27-badge-copper jd27-mono">#{b.rank} {b.shortCode}</span>
+            <span style="font-size: 0.75rem; color: var(--jd27-ink-muted);">{getRankBadgeText(b.rankRule)}</span>
+          </div>
+          <h2 class="jd27-h3" style="margin-top: 0.55rem;">
+            <a href={`/jichang-minglu/${b.slug}/`} style="color: var(--jd27-ink);">{b.name}</a>
+          </h2>
+          <p style="margin: 0.25rem 0 0.6rem; font-size: 0.85rem; color: var(--jd27-ink-2);">
+            {b.nodeProfile}
+          </p>
+          <div class="jd27-mono" style="font-size: 0.78rem; color: var(--jd27-teal); margin-bottom: 0.6rem;">
+            {b.lineType} · {b.protocols.join(' + ')} · ¥{b.minPriceCny} 起 ({b.plans.length} 档)
+          </div>
+          <div style="display: flex; gap: 0.45rem; flex-wrap: wrap;">
+            <a href={`/jichang-minglu/${b.slug}/`} class="jd27-btn jd27-btn-outline" style="min-height: 38px; padding: 0.25rem 0.7rem; font-size: 0.82rem;">
+              进入品牌档案
+            </a>
+            <a
+              href={b.affiliateUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="jd27-btn jd27-btn-primary"
+              style="min-height: 38px; padding: 0.25rem 0.7rem; font-size: 0.82rem;"
+            >
+              官方通道
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+    <DisclosureNote />
+  </section>
+</BaseLayout>
